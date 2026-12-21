@@ -32,7 +32,7 @@ sys.path.insert(0, CLUSTER)
 from common.cluster_runner import (                     # noqa: E402
     ClusterConfig, install_signal_handlers, register_tracked_process,
     terminate_all_tracked, is_local_node, _ssh_opts_for_cid, _terminate_one,
-    establish_ssh_master, close_ssh_master, close_all_ssh_masters_fast,
+    close_all_ssh_masters_fast,
     live_status_loop, apptainer_instance_name,
 )
 from runner_base import (                               # noqa: E402
@@ -305,10 +305,11 @@ def run_copy(node: str, cid: int, command: str, what: str,
 # and matched nothing, and "nothing left" was taken as success: every source
 # survived. Here "no candidate" is exit 2 and "still alive" exit 1. A zombie
 # (killed, not yet reaped by apptainer) counts as gone.
-_KILL_SH = r'''cid=__CID__; tag=__TAG__; hint="__HINT__"
+_KILL_SH = r'''cid=__CID__; tag=__TAG__; hint="__HINT__"; keep="__KEEP__"
 set -f
 cands=""
 for p in $(pgrep -u "$(id -u)" -f "exp1_worker[.]py --client-id $cid ") $hint; do
+  [ "$p" = "$keep" ] && continue
   [ -r /proc/$p/cmdline ] || continue
   set -- $(tr '\0' ' ' < /proc/$p/cmdline)
   case "$(basename "${1:-x}")" in python*) ;; *) continue ;; esac
@@ -334,10 +335,30 @@ echo "ALIVE $alive"; exit 1
 '''
 
 
-def kill_script(cid: int, tag: str, hint_pid: str = "") -> str:
+def kill_script(cid: int, tag: str, hint_pid: str = "", keep_pid: str = "") -> str:
+    """keep_pid: never kill this one (used to remove only EXTRA copies)."""
     hint = hint_pid if hint_pid.isdigit() else ""
+    keep = keep_pid if keep_pid.isdigit() else ""
     return (_KILL_SH.replace("__CID__", str(int(cid)))
-            .replace("__TAG__", shlex.quote(tag)).replace("__HINT__", hint))
+            .replace("__TAG__", shlex.quote(tag)).replace("__HINT__", hint)
+            .replace("__KEEP__", keep))
+
+
+def kill_extra_workers(node: str, cid: int, tag: str, r) -> None:
+    """After a robot was relaunched at start-up, an earlier attempt whose ssh
+    died after the remote side had begun could still come up: kill every worker
+    of this robot on `node` except the one that published exp1_pid."""
+    try:
+        info = json.loads(r.get(f"exp1_pid:robot_{cid:03d}") or "{}")
+    except ValueError:
+        info = {}
+    keep = str(info.get("pid", ""))
+    if not keep.isdigit():
+        return
+    rr = run_on(node, cid, kill_script(cid, tag, "", keep), timeout=25)
+    if rr.returncode == 0:
+        LOG.warning("[Launch] robot %03d on %s: removed an extra copy (%s), kept pid %s",
+                    cid, node.split(".")[0], (rr.stdout or "").strip(), keep)
 
 
 def _reap_later(p: subprocess.Popen, desc: str) -> None:
@@ -374,6 +395,122 @@ def sigkill_worker(node: str, cid: int, tag: str, r=None) -> bool:
     if p is not None:
         _reap_later(p, f"exp1_robot_{cid:03d}")
     return ok
+
+
+def start_fleet(cfg: ClusterConfig, tag: str, r, *, gap: float = 0.5,
+                max_attempts: int = 3, robot_timeout: float = 300.0,
+                overall_timeout: float = 600.0, launch=None, kill=None,
+                dedupe=None) -> list:
+    """Launch every robot on its home node and VERIFY it started; returns the
+    robot ids that never did (empty = all good).
+
+    The first full-size run (148077) pre-opened 40 ssh ControlMasters and then
+    fired 10 launches per node 0.5 s apart; sshd on one node dropped 6 of them
+    ("Connection closed by ... port 22") seconds after the 3 s launch check, 5
+    robots never started, and FedAvg waited for them for 30 min. Now: plain ssh
+    (no masters), one node's launches one after another (launch_exp1_robot's own
+    3 s refusal check spaces them, plus `gap`), both nodes in parallel. A robot
+    counts as started only when the worker itself has published
+    exp1_pid:<robot> (written after it built its env). A launch whose ssh exits
+    first, or that has not started within robot_timeout, is killed (verified,
+    so no duplicate) and relaunched with backoff, up to max_attempts."""
+    launch = launch or (lambda node, cid: launch_exp1_robot(
+        cfg, node, cid, tag, {"EXP1_RELAUNCH": "0"}, mux=False))
+    kill = kill or (lambda node, cid: sigkill_worker(node, cid, tag, r))
+    if launch is None and dedupe is None:
+        dedupe = lambda node, cid: kill_extra_workers(node, cid, tag, r)  # noqa: E731
+    rid = lambda cid: f"robot_{cid:03d}"                 # noqa: E731
+    node_of = {cid: cfg.home_node_for_client(cid) for cid in range(cfg.num_clients)}
+    procs: dict = {}
+    t_launch: dict = {}
+    attempts: dict = {cid: 0 for cid in node_of}
+    next_try: dict = {}
+    lock = threading.Lock()
+
+    def do_launch(cid: int) -> None:
+        r.delete(f"exp1_pid:{rid(cid)}")
+        attempts[cid] += 1
+        p = launch(node_of[cid], cid)
+        with lock:
+            procs[cid], t_launch[cid] = p, time.time()
+
+    for cid in node_of:
+        update_node(rid(cid), node_of[cid])
+    t0 = time.time()
+    by_node: dict = {}
+    for cid, n in node_of.items():
+        by_node.setdefault(n, []).append(cid)
+
+    def node_launcher(cids: list) -> None:
+        for cid in cids:
+            do_launch(cid)
+            time.sleep(gap)
+
+    threads = [threading.Thread(target=node_launcher, args=(c,), daemon=True)
+               for c in by_node.values()]
+    for th in threads:
+        th.start()
+    for th in threads:
+        th.join()
+    LOG.info("[Launch] %d robots launched on %d nodes in %.0fs; waiting for each "
+             "to start", len(node_of), len(by_node), time.time() - t0)
+
+    started: set = set()
+    failed: set = set()
+    t_report = time.time()
+    while True:
+        now = time.time()
+        for cid in node_of:
+            if cid in started or cid in failed:
+                continue
+            if r.get(f"exp1_pid:{rid(cid)}"):
+                started.add(cid)
+                continue
+            if cid in next_try:
+                if now >= next_try[cid]:
+                    del next_try[cid]
+                    do_launch(cid)
+                continue
+            p = procs.get(cid)
+            exited = p is not None and p.poll() is not None
+            late = now - t_launch.get(cid, now) > robot_timeout
+            if not (exited or late):
+                continue
+            why = (f"ssh exited rc={p.returncode} before the worker started" if exited
+                   else f"no start within {robot_timeout:.0f}s")
+            kill(node_of[cid], cid)          # never leave a half-started copy
+            if attempts[cid] >= max_attempts:
+                LOG.error("[Launch] robot %s FAILED to start on %s: %s (%d attempts)",
+                          rid(cid)[-3:], node_of[cid].split(".")[0], why, attempts[cid])
+                failed.add(cid)
+                continue
+            back = 5 * attempts[cid]
+            LOG.warning("[Launch] robot %s on %s: %s; relaunch %d/%d in %ds",
+                        rid(cid)[-3:], node_of[cid].split(".")[0], why,
+                        attempts[cid] + 1, max_attempts, back)
+            next_try[cid] = now + back
+        if len(started) + len(failed) == len(node_of):
+            break
+        if now - t0 > overall_timeout:
+            for cid in node_of:
+                if cid not in started and cid not in failed:
+                    LOG.error("[Launch] robot %s FAILED to start on %s within %.0fs",
+                              rid(cid)[-3:], node_of[cid].split(".")[0], overall_timeout)
+                    failed.add(cid)
+            break
+        if now - t_report > 30:
+            waiting = sorted(set(node_of) - started - failed)
+            LOG.info("[Launch] %d/%d started; waiting for %s", len(started), len(node_of),
+                     ",".join(rid(c)[-3:] for c in waiting))
+            t_report = now
+        time.sleep(1.0)
+    if failed:
+        return [rid(c) for c in sorted(failed)]
+    for cid in node_of:
+        if attempts[cid] > 1 and dedupe is not None:
+            dedupe(node_of[cid], cid)
+    LOG.info("[Launch] all %d robots started in %.0fs", len(node_of), time.time() - t0)
+    return []
 
 
 def warm_up(cfg: ClusterConfig, nodes: list, timeout: int = 600) -> None:
@@ -753,16 +890,10 @@ def main() -> int:
         warm_up(cfg, nodes)
     flower = launch_exp1_flower(cfg)
     time.sleep(15)
-    for cid in range(cfg.num_clients):
-        for cn in cfg.client_nodes:
-            establish_ssh_master(cn, cid)
-            time.sleep(1)
-    for cid in range(cfg.num_clients):
-        node = cfg.home_node_for_client(cid)
-        update_node(f"robot_{cid:03d}", node)
-        launch_exp1_robot(cfg, node, cid, tag, {"EXP1_RELAUNCH": "0"}, mux=True)
-        time.sleep(0.5)
-    LOG.info("All %d robots launched.", cfg.num_clients)
+    failed_start = start_fleet(
+        cfg, tag, r,
+        robot_timeout=float(os.environ.get("EXP1_ROBOT_START_TIMEOUT", "300")),
+        overall_timeout=float(os.environ.get("EXP1_FLEET_START_TIMEOUT", "600")))
 
     precopies = PreCopies(cfg, float(os.environ.get("EXP1_PRECOPY_WAIT", "30")))
     mig_count: dict[str, int] = {}
@@ -864,11 +995,21 @@ def main() -> int:
     # run forever. Stop when no eval row has arrived for EXP1_STALL_TIMEOUT s
     # (finished events are already on disk), and keep a task_logs snapshot:
     # Flower only writes task_logs.csv when it finishes normally.
+    # Before training starts, only EXP1_FIRST_ROUND_TIMEOUT applies: the first FL
+    # round must finish soon after the fleet started (148077 waited 30 min on
+    # robots that never started). The stall timeout applies after that.
     stall_s = float(os.environ.get("EXP1_STALL_TIMEOUT", "1800"))
+    first_s = float(os.environ.get("EXP1_FIRST_ROUND_TIMEOUT", "600"))
     partial = os.path.join(cfg.results_dir, "task_logs.partial.csv")
-    n_last, t_change, t_snap, stalled = -1, time.time(), 0.0, False
+    n_last, t_change, t_snap, stalled = 0, time.time(), 0.0, False
     try:
-        while True:
+        if failed_start:
+            LOG.error("FATAL [Launch] %d robot(s) never started (%s): FedAvg would wait "
+                      "for them forever. Stopping.", len(failed_start),
+                      ",".join(failed_start))
+            stalled = True
+        t_fleet = time.time()
+        while not stalled:
             done = sum(1 for cid in range(cfg.num_clients)
                        if r.get(f"robot_done:robot_{cid:03d}"))
             if done >= cfg.num_clients:
@@ -879,7 +1020,16 @@ def main() -> int:
                 time.sleep(10)
                 break
             n = r.llen("task_logs")
-            if n != n_last:
+            if n == 0:
+                if time.time() - t_fleet > first_s:
+                    LOG.error("FATAL [Start] no FL round finished within %.0fs of the "
+                              "fleet starting. Stopping.", first_s)
+                    stalled = True
+                    break
+            elif n != n_last:
+                if n_last == 0:
+                    LOG.info("[Start] first FL round finished %.0fs after the fleet "
+                             "started", time.time() - t_fleet)
                 n_last, t_change = n, time.time()
             elif time.time() - t_change > stall_s:
                 LOG.error("[Wait] FL STALLED: no new eval results for %.0fs (a robot "
@@ -894,9 +1044,6 @@ def main() -> int:
     finally:
         snapshot_task_logs(r, partial)
         terminate_all_tracked(hard_after=5.0)
-        for cid in range(cfg.num_clients):
-            for cn in cfg.client_nodes:
-                close_ssh_master(cn, cid)
         time.sleep(2)
         close_all_ssh_masters_fast()
         # The DHT ring is NOT stopped here: in `all` mode the next condition

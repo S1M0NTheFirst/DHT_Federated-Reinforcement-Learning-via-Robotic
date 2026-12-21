@@ -25,6 +25,16 @@ export EVAL_SUCCESS_RETURN=250        # success threshold; ~mid-plateau so succe
                                       # Raise if the full 150-round run climbs higher.
 export TASK2_ENV="Hopper-v4"
 export SHARED_SEED=12345              # identical global-actor start for all conditions
+# Extra seeds for the seed spread of Q2 (no_migration, dht_frl):
+#   ... task2/condition_dht_frl/run.sh -v OVR_RUN_SEED=1
+# RUN_SEED N>0 changes the global-actor start (SHARED_SEED 12345+N) and every
+# robot's env seed (worker), and writes to results/task2_<cond>_seed<N> so the
+# original runs (RUN_SEED=0) are never overwritten.
+export RUN_SEED="${OVR_RUN_SEED:-0}"
+export SHARED_SEED=$((12345 + RUN_SEED))
+RUN_SUFFIX=""
+[ "$RUN_SEED" != 0 ] && RUN_SUFFIX="_seed${RUN_SEED}"
+export RUN_SUFFIX
 
 # --- migration schedule in FL ROUNDS (identical across all 6 conditions) ---
 export MIGRATION_ROUNDS="30,60,90,120,140"

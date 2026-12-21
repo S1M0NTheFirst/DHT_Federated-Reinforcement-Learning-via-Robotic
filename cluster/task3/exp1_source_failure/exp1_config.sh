@@ -73,6 +73,14 @@ export EXP1_WARMUP=1
 # migration waits for a pre-copy that is still running before ignoring it.
 export EXP1_PRECOPY_ROUNDS=1
 export EXP1_PRECOPY_WAIT=30
+# Fleet start-up: a robot counts as started when its worker has published its
+# PID; one that has not within ROBOT_START_TIMEOUT (or whose ssh exits first) is
+# killed and relaunched (3 attempts). If any robot still is not up after
+# FLEET_START_TIMEOUT, or the first FL round has not finished FIRST_ROUND_TIMEOUT
+# after the fleet started, the run stops with a FATAL instead of waiting.
+export EXP1_ROBOT_START_TIMEOUT=300
+export EXP1_FLEET_START_TIMEOUT=600
+export EXP1_FIRST_ROUND_TIMEOUT=600
 
 # Same migration schedule as task2 so curves line up (worker staggers each robot
 # by client_id % 5 rounds). 20 robots x 5 migrations = 100 kill events.
@@ -94,5 +102,23 @@ if [[ -n "${OVR_EXP1_QUICK:-}" ]]; then
     export EXP1_MAX_LIFETIME=7200
     export EXP1_STALL_TIMEOUT=900
     export EXP1_ROUND_TIMEOUT=60
+    export EXP1_SOURCE_GRACE=600
+fi
+
+# Scale test (~15-20 min per condition): FULL-size fleet (20 robots, 10 per
+# client node, launched exactly like the full run) but a short run, to prove the
+# launch and 40 kills at full scale before spending ~1.6 h: -v OVR_EXP1_SCALE_TEST=1
+if [[ -n "${OVR_EXP1_SCALE_TEST:-}" ]]; then
+    export NUM_CLIENTS=20
+    export ROBOTS_PER_NODE=10
+    export TOTAL_FL_ROUNDS=12
+    export MIGRATION_ROUNDS="4,8"
+    export STEPS_PER_ROUND=300
+    export MIN_BUFFER_FILL=300
+    export EVAL_EPISODES=1
+    export EXP1_PROBE_TIMEOUT=240
+    export EXP1_MAX_LIFETIME=7200
+    export EXP1_STALL_TIMEOUT=900
+    export EXP1_ROUND_TIMEOUT=90
     export EXP1_SOURCE_GRACE=600
 fi

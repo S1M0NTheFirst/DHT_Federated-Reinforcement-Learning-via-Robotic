@@ -66,6 +66,9 @@ EVAL_SUCCESS_RETURN = float(os.environ.get("EVAL_SUCCESS_RETURN", "250"))
 TOTAL_FL_ROUNDS   = int(os.environ.get("TOTAL_FL_ROUNDS", "150"))
 # Shared start: all robots/conditions seed identical initial actor weights.
 SHARED_SEED       = int(os.environ.get("SHARED_SEED", "12345"))
+# Extra-seed runs (task2_config.sh OVR_RUN_SEED) also shift every robot's env
+# seed, so rollouts differ too; 0 = the original runs, unchanged.
+RUN_SEED          = int(os.environ.get("RUN_SEED", "0"))
 
 
 class OnlineSACRobot:
@@ -78,7 +81,8 @@ class OnlineSACRobot:
         self.client_id = client_id
         self.robot_id = f"robot_{client_id:03d}"
         # Per-robot env seed → naturally heterogeneous rollouts across the fleet.
-        self.env_seed = (client_id * 1000 + 7) if seed is None else seed
+        self.env_seed = ((client_id * 1000 + 7 + RUN_SEED * 100_000)
+                         if seed is None else seed)
         self.env = gym.make(env_name)
         obs_dim = self.env.observation_space.shape[0]
         act_dim = self.env.action_space.shape[0]

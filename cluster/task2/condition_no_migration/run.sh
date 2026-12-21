@@ -24,7 +24,7 @@ export MIN_ALIVE_NODES="${MIN_ALIVE_NODES:-3}"
 # Empty schedule -> the worker never requests a migration.
 export MIGRATION_ROUNDS=""
 
-setup_run_dirs "task2_no_migration"
+setup_run_dirs "task2_no_migration${RUN_SUFFIX}"
 cleanup_and_exit() { cleanup_all_nodes; exit "${1:-0}"; }
 trap 'cleanup_and_exit 130' INT
 trap 'cleanup_and_exit 143' TERM
@@ -39,7 +39,7 @@ export PYTHONPATH="$CLUSTER_ROOT:${PYTHONPATH:-}"
 export SERVER_NODE CLIENT_NODE_1 CLIENT_NODE_2
 export REDIS_HOST="$SERVER_NODE"
 export CONDITION="no_migration"
-export RESULTS_DIR="$RESULTS_ROOT/task2_no_migration"
+export RESULTS_DIR="$RESULTS_ROOT/task2_no_migration${RUN_SUFFIX}"
 mkdir -p "$RESULTS_DIR"
 
 echo ">>> Launching task2 no_migration runner (MIGRATION_ROUNDS='')" | tee -a "$RUNNER_LOG"

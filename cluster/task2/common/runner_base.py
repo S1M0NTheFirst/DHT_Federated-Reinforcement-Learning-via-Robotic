@@ -119,6 +119,7 @@ def _worker_env(cfg: ClusterConfig, cid: int, extra: Optional[dict]) -> dict:
         "EVAL_SUCCESS_RETURN": os.environ.get("EVAL_SUCCESS_RETURN", "800"),
         "TASK2_ENV": os.environ.get("TASK2_ENV", "Hopper-v4"),
         "SHARED_SEED": os.environ.get("SHARED_SEED", "12345"),
+        "RUN_SEED": os.environ.get("RUN_SEED", "0"),
         "MIGRATION_ROUNDS": os.environ.get("MIGRATION_ROUNDS", "30,60,90,120,140"),
         "MIGRATION_OFFSET": os.environ.get("MIGRATION_OFFSET", "0"),
         "PYTHONUNBUFFERED": 1,

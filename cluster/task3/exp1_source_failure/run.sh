@@ -20,6 +20,9 @@
 # Quick sanity run, every condition in one job (~1 h):
 #   cluster/tools/submit_free.sh cluster/task3/exp1_source_failure/run.sh \
 #       -v EXP1_CONDITION=all,OVR_EXP1_QUICK=1 -l walltime=02:00:00
+# Full-size launch test, one condition (~15-20 min; 20 robots, 12 rounds):
+#   cluster/tools/submit_free.sh cluster/task3/exp1_source_failure/run.sh \
+#       -v EXP1_CONDITION=dht_frl,OVR_EXP1_SCALE_TEST=1 -l walltime=00:45:00
 # Figures afterwards (results copied back):
 #   python3 cluster/task3/evaluation/make_exp1_figures.py
 
