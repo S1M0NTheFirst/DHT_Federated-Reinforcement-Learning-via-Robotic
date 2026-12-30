@@ -146,10 +146,10 @@ start_redis_on_server() {
 
     # Pre-clean any stale redis on the server node.
     if [[ "$is_local" == "yes" ]]; then
-        pkill -9 -u "$USER" -x redis-server 2>/dev/null || true
+        pkill -9 -u "$(id -u)" -x redis-server 2>/dev/null || true
     else
         ssh -n -o BatchMode=yes -o ConnectTimeout=10 "$SERVER_NODE" \
-            "pkill -9 -u \$USER -x redis-server 2>/dev/null || true; sleep 1" \
+            "pkill -9 -u \$(id -u) -x redis-server 2>/dev/null || true; sleep 1" \
             || true
     fi
     sleep 1
@@ -251,17 +251,17 @@ cleanup_all_nodes() {
         apptainer instance list 2>/dev/null | awk "NR>1 {print \$1}" | while read inst; do
             apptainer instance stop -s KILL "$inst" 2>/dev/null || true
         done
-        pkill -TERM -u $USER -f worker_robot_client 2>/dev/null || true
-        pkill -TERM -u $USER -f worker_random_client 2>/dev/null || true
-        pkill -TERM -u $USER -f worker_app_checkpoint 2>/dev/null || true
-        pkill -TERM -u $USER -f flower_server.py 2>/dev/null || true
+        pkill -TERM -u $(id -u) -f worker_robot_client 2>/dev/null || true
+        pkill -TERM -u $(id -u) -f worker_random_client 2>/dev/null || true
+        pkill -TERM -u $(id -u) -f worker_app_checkpoint 2>/dev/null || true
+        pkill -TERM -u $(id -u) -f flower_server.py 2>/dev/null || true
         sleep 2
-        pkill -9 -u $USER -f worker_robot_client 2>/dev/null || true
-        pkill -9 -u $USER -f worker_random_client 2>/dev/null || true
-        pkill -9 -u $USER -f worker_app_checkpoint 2>/dev/null || true
-        pkill -9 -u $USER -f flower_server.py 2>/dev/null || true
-        pkill -9 -u $USER -x apptainer 2>/dev/null || true
-        pkill -9 -u $USER -x redis-server 2>/dev/null || true
+        pkill -9 -u $(id -u) -f worker_robot_client 2>/dev/null || true
+        pkill -9 -u $(id -u) -f worker_random_client 2>/dev/null || true
+        pkill -9 -u $(id -u) -f worker_app_checkpoint 2>/dev/null || true
+        pkill -9 -u $(id -u) -f flower_server.py 2>/dev/null || true
+        pkill -9 -u $(id -u) -x apptainer 2>/dev/null || true
+        pkill -9 -u $(id -u) -x redis-server 2>/dev/null || true
         # Apptainer mounts the SIF via a squashfuse (FUSE) helper, and overlay
         # via fuse-overlayfs. We launch with `apptainer exec`, so a SIGKILLed
         # apptainer ORPHANS these helpers: the image stays mounted and pinned
@@ -270,9 +270,9 @@ cleanup_all_nodes() {
         for mp in $(grep -E "squashfuse|fuse-overlayfs|fuse.squash" /proc/mounts 2>/dev/null | awk "{print \$2}"); do
             fusermount -u "$mp" 2>/dev/null || fusermount -uz "$mp" 2>/dev/null || true
         done
-        pkill -TERM -u $USER -f "squashfuse|fuse-overlayfs" 2>/dev/null || true
+        pkill -TERM -u $(id -u) -f "squashfuse|fuse-overlayfs" 2>/dev/null || true
         sleep 1
-        pkill -9 -u $USER -f "squashfuse|fuse-overlayfs" 2>/dev/null || true
+        pkill -9 -u $(id -u) -f "squashfuse|fuse-overlayfs" 2>/dev/null || true
         rm -rf /tmp/swiftbot_* 2>/dev/null || true
     '
     for n in "${nodes[@]}"; do
@@ -294,11 +294,11 @@ cleanup_all_nodes() {
         local leftover
         if [[ "$n" == "$self_fqdn" || "$n" == "$self_short" || \
               "$n" == "${self_short}."* ]]; then
-            leftover=$(pgrep -u "$USER" -af 'apptainer|worker_|redis-server|squashfuse|fuse-overlayfs' \
+            leftover=$(pgrep -u "$(id -u)" -af 'apptainer|worker_|redis-server|squashfuse|fuse-overlayfs' \
                 2>/dev/null | head -5)
         else
             leftover=$(ssh -n -o ConnectTimeout=5 -o BatchMode=yes "$n" \
-                "pgrep -u \$USER -af 'apptainer|worker_|redis-server|squashfuse|fuse-overlayfs' 2>/dev/null | head -5" \
+                "pgrep -u \$(id -u) -af 'apptainer|worker_|redis-server|squashfuse|fuse-overlayfs' 2>/dev/null | head -5" \
                 2>/dev/null)
         fi
         if [[ -n "$leftover" ]]; then
@@ -315,6 +315,6 @@ cleanup_all_nodes() {
     # masters that ControlPersist hasn't yet timed out. Without this MOAB
     # can keep the job "Running" for several minutes after the runner is
     # actually done.
-    pkill -KILL -u "$USER" -f "ssh-mux-${PBS_JOBID:-NOJOB}" 2>/dev/null || true
+    pkill -KILL -u "$(id -u)" -f "ssh-mux-${PBS_JOBID:-NOJOB}" 2>/dev/null || true
     echo ">>> Bash wrapper exiting." | tee -a "$RUNNER_LOG" 2>/dev/null
 }

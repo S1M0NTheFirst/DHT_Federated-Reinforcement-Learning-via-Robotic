@@ -1,0 +1,583 @@
+{
+ "study": "alive",
+ "condition": "store_rv",
+ "seed": 0,
+ "seeds": {
+  "run_seed": 0,
+  "crash_seed": 5,
+  "path_seed": 6,
+  "replica_seed": 7
+ },
+ "spec": {
+  "rendezvous": "store",
+  "transport": "rsync",
+  "restore": true,
+  "replicas": true,
+  "precopy": false,
+  "periodic": false,
+  "zombie": false
+ },
+ "workers": [
+  "n006.cluster.pssclabs.com",
+  "n019.cluster.pssclabs.com",
+  "n024.cluster.pssclabs.com",
+  "n027.cluster.pssclabs.com"
+ ],
+ "coordinator": "n005.cluster.pssclabs.com",
+ "replicas": 2,
+ "periodic_every": 0,
+ "zombie_rounds": 0,
+ "p1_gate": "1",
+ "crash_window_s": 5.0,
+ "crash_delays": {},
+ "plans": {
+  "robot_000": [
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   },
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n027.cluster.pssclabs.com"
+   },
+   {
+    "src": "n019.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   },
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   }
+  ],
+  "robot_001": [
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n027.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   },
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   },
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   }
+  ],
+  "robot_002": [
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   },
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n027.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   },
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n027.cluster.pssclabs.com"
+   }
+  ],
+  "robot_003": [
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   },
+   {
+    "src": "n019.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n027.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   },
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   },
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n027.cluster.pssclabs.com"
+   }
+  ],
+  "robot_004": [
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   },
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   },
+   {
+    "src": "n019.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   },
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   }
+  ],
+  "robot_005": [
+   {
+    "src": "n019.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n027.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   },
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   },
+   {
+    "src": "n019.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   },
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   }
+  ],
+  "robot_006": [
+   {
+    "src": "n019.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   },
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   },
+   {
+    "src": "n019.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n027.cluster.pssclabs.com"
+   },
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   },
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   }
+  ],
+  "robot_007": [
+   {
+    "src": "n019.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n027.cluster.pssclabs.com"
+   },
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n027.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   },
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n027.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   }
+  ],
+  "robot_008": [
+   {
+    "src": "n019.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   },
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   },
+   {
+    "src": "n019.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   },
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n027.cluster.pssclabs.com"
+   },
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   }
+  ],
+  "robot_009": [
+   {
+    "src": "n019.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n027.cluster.pssclabs.com"
+   },
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   },
+   {
+    "src": "n019.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   },
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n027.cluster.pssclabs.com"
+   }
+  ],
+  "robot_010": [
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   },
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   },
+   {
+    "src": "n019.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   }
+  ],
+  "robot_011": [
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n027.cluster.pssclabs.com"
+   },
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   },
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   },
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   }
+  ],
+  "robot_012": [
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n027.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   },
+   {
+    "src": "n019.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   },
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   }
+  ],
+  "robot_013": [
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   },
+   {
+    "src": "n019.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   },
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n027.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   }
+  ],
+  "robot_014": [
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n027.cluster.pssclabs.com"
+   },
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   },
+   {
+    "src": "n019.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   },
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   }
+  ],
+  "robot_015": [
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   },
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n027.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   },
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   },
+   {
+    "src": "n019.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   }
+  ],
+  "robot_016": [
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   },
+   {
+    "src": "n019.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   },
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n027.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   },
+   {
+    "src": "n019.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n027.cluster.pssclabs.com"
+   }
+  ],
+  "robot_017": [
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   },
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   },
+   {
+    "src": "n019.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   },
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   },
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   }
+  ],
+  "robot_018": [
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n024.cluster.pssclabs.com"
+   },
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n027.cluster.pssclabs.com"
+   },
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n006.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   },
+   {
+    "src": "n006.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   }
+  ],
+  "robot_019": [
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   },
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n019.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   },
+   {
+    "src": "n019.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n006.cluster.pssclabs.com"
+   },
+   {
+    "src": "n027.cluster.pssclabs.com",
+    "dst": "n024.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   },
+   {
+    "src": "n024.cluster.pssclabs.com",
+    "dst": "n027.cluster.pssclabs.com",
+    "guess": "n019.cluster.pssclabs.com"
+   }
+  ]
+ },
+ "store_backend": "etcd",
+ "num_clients": 20,
+ "rounds": 150,
+ "migration_rounds": "30,60,90,120,140",
+ "steps_per_round": "1000",
+ "dht_nodes_per_host": "6",
+ "dht_ksize": "3",
+ "started": 1797877571.6322303
+}

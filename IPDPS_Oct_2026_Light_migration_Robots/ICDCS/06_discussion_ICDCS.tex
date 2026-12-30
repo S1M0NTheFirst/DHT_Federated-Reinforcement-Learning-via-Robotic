@@ -1,0 +1,71 @@
+\section{Discussion}
+\label{sec:discussion}
+
+{\color{blue}\textbf{\textit{When generic checkpoint-restore is the right answer.}}
+Generic checkpoint-restore remains the right primitive for non-federated
+workloads, where nothing outside the process replicates its state. DHT-FRL
+assumes that aggregation replicates part of the state and that the rest is
+enumerable. Other federated workloads whose un-replicated state is small, such
+as federated analytics, may benefit in the same way.}
+
+\textbf{\textit{Why not just App-CR direct?}}
+{\color{blue}With the source alive, a direct copy is as fast as DHT-FRL (1.10\,s against
+1.03\,s median handoff) and simpler. But it needs a live source, a known
+destination, and connectivity for the whole copy, and it lost 22\% of the
+states when the source crashed within 5\,s of its save and 97\% when it
+crashed in the round before (\S\ref{sec:eval-crash}).
+
+\textbf{\textit{Why not checkpoint every round?}}
+Periodic checkpointing recovers as well as DHT-FRL in every study and needs
+no notice before a crash. Its cost grows with every round, whereas that of DHT-FRL grows only with
+the number of migrations (\S\ref{sec:eval-crash}). Longer intervals cut the
+cost but restore older state. DHT-FRL fits
+fleets whose migrations are mostly planned; where hosts also die without
+notice, periodic copies can run underneath it.}
+
+\textbf{\textit{How the payload scales.}}
+{\color{blue}The replay buffer is the term that can dominate the bundle: a
+$10^6$-transition Hopper buffer would be 108\,MB, and image observations would
+make each transition kilobytes. Early copies already move this part outside
+the handoff. The buffer does not change between the second early copy and the
+migration, so the final synchronization sent only 0.6\,MB at the median.
+Publishing sealed replay segments in the background would reduce the copying
+further and is not implemented.}
+
+\textbf{\textit{Pre-copy, incremental, and post-copy alternatives.}}
+{\color{blue}App-CR warm and DHT-FRL both copy state ahead of the migration. Pre-copy
+sends it to a predicted destination, and the prediction was right in only
+102 of 300 migrations; DHT-FRL sends it to two replica hosts and lets the
+destination find it. In our setup, App-CR warm also copies only before the last
+training round, whereas DHT-FRL copies again after it, so a pre-copy restores
+a state that is 1{,}000 steps older. Post-copy~\cite{hines2009postcopy}
+shortens downtime further but needs the source until the last page arrives,
+the dependence that our crash studies show to be fatal to the state.}
+
+\textbf{\textit{Failure scenarios beyond the source.}}
+{\color{blue}A destination that fails before commit leaves the source frozen and
+authoritative (\S\ref{sec:failure}). A network partition acts like the failure
+of whichever endpoint becomes unreachable, and a destination can fetch from
+any reachable replica. Overlay peer and host failures are tolerated within the
+limits measured in \S\ref{sec:eval-rendezvous}. The coordinator remains a single point of failure for progress: if it fails,
+training and new migrations stop until it is back. It is not one for the
+learner states, since the host-failure test recovers bundles without it. We
+did not test restarting a fleet after such a failure.}
+
+{\color{blue}\textbf{\textit{Scope and limitations.}} First, all crashes in our studies
+fall between the start of the last round before a planned migration and
+5\,s after the source's save; a source that crashes without a planned migration
+has no early copy, and we did not test this case. Second, Store-RV makes no early copies, so its
+gap to DHT-FRL in the two crash studies reflects early copies rather than the
+overlay; with the same single early copy, both kept 24 of 100 states. Only
+the rendezvous- and host-failure studies compare the two rendezvous designs. Third, the
+fleet has four workers. With two replicas among them, two-thirds of the
+destinations already held a copy, which a larger fleet would not see, and
+the host-diverse record placement is measured only on 24 peers. Fourth, the
+workload is simulated locomotion with small networks on CPUs. Bundles
+restore bit-exactly across three GPU models, but we have not run a whole
+fleet on GPUs or on physical robots. Fifth, three seeds are enough to
+measure how much state each method keeps, but not to separate small
+differences in return.}
+
+%\textbf{\textit{Out of scope.}} (1) Adversarial peers: a malicious peer can serve stale or poisoned records; signed bundles and Byzantine-robust aggregation~\cite{blanchard2017krum} are complementary. (2) Cross-organization federation: we assume one administrative domain and one Flower server. (3) Host-wide migration: we measure the agent's cost, not that of co-resident non-RL workloads. (4) Automatic rollback on destination failure: the prototype's rollback is manually triggered (\S\ref{sec:failure}).

@@ -20,21 +20,13 @@ cluster/evaluation/figures/
 cluster/evaluation2/*.pdf
 cluster/evaluation2/*.png
 cluster/task2/evaluation/figures/
-cluster/task3/evaluation/figures/
 cluster/results/
-cluster/task3/results/
 
 
-IPDPS_Oct_2026_Light_migration_Robots
 
 # Paper results and figure-making scripts (untracked, paper-only)
-cluster/task2/results/
 cluster/task2/evaluation/make_ipdps_fig3.py
-cluster/task3/evaluation/make_build_latency_fig.py
-cluster/task3/evaluation/make_exp3_figures.py
-cluster/task3/evaluation/make_exp4_figures.py
 cluster/task3/evaluation/make_exp5_figures.py
-cluster/task3/evaluation/make_ipdps_fig4.py
 
 # Python bytecode
 __pycache__/
@@ -44,9 +36,50 @@ __pycache__/
 cluster/evaluation/
 cluster/evaluation2/
 cluster/task2/evaluation/
-cluster/task3/evaluation/
-cluster/_archive/old_design_results/
 swiftbot_rl/evaluation/
 swiftbot_rl/motivation/fig_motivation.py
 swiftbot_rl/motivation/*.pdf
 swiftbot_rl/**/results/
+
+# ---- branch paper_work: everything the ICDCS paper uses is tracked ----
+# Below: only the parts of those folders that the paper does NOT use.
+IPDPS_Oct_2026_Light_migration_Robots/*
+!IPDPS_Oct_2026_Light_migration_Robots/ICDCS/
+!IPDPS_Oct_2026_Light_migration_Robots/new_testbed/
+IPDPS_Oct_2026_Light_migration_Robots/new_testbed/unused/
+!IPDPS_Oct_2026_Light_migration_Robots/figs/
+IPDPS_Oct_2026_Light_migration_Robots/figs/*
+!IPDPS_Oct_2026_Light_migration_Robots/figs/fig1.pdf
+!IPDPS_Oct_2026_Light_migration_Robots/new_fig/
+IPDPS_Oct_2026_Light_migration_Robots/new_fig/*
+!IPDPS_Oct_2026_Light_migration_Robots/new_fig/fig5b.pdf
+
+# task4: the fail-point study was dropped; figures/ holds drafts
+cluster/task4/results/failpoint/
+cluster/task4/logs/failpoint/
+cluster/task4/figures/
+.pytest_cache/
+
+# task3: overlay scaling (Fig. 6) and peer cost only
+cluster/task3/results/*
+!cluster/task3/results/exp3_overlay_scale/
+!cluster/task3/results/exp4_robot_overhead/
+cluster/task3/evaluation/figures/*
+!cluster/task3/evaluation/figures/exp3_*.csv
+!cluster/task3/evaluation/figures/exp4*_summary.csv
+
+# task2: DMTCP numbers only
+cluster/task2/results/*
+!cluster/task2/results/task2_dmtcp/
+
+# first design: standard-placement host-failure test only (ablation table)
+cluster/_archive/old_design_results/*
+!cluster/_archive/old_design_results/task4_first_dht_design/
+cluster/_archive/old_design_results/task4_first_dht_design/*
+!cluster/_archive/old_design_results/task4_first_dht_design/README.txt
+!cluster/_archive/old_design_results/task4_first_dht_design/store_fail/
+
+# CRIU checkpoint sizes in the introduction
+!swiftbot_rl/criu_cold/results/
+!swiftbot_rl/criu_warm/results/
+!swiftbot_rl/motivation/results/

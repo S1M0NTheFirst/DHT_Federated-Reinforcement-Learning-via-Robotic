@@ -1,0 +1,238 @@
+3390105:C 22 Dec 2026 05:35:11.556 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+3390105:C 22 Dec 2026 05:35:11.556 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+3390105:C 22 Dec 2026 05:35:11.556 * Redis version=8.6.2, bits=64, commit=f312bec6, modified=0, pid=3390105, just started
+3390105:C 22 Dec 2026 05:35:11.556 * Configuration loaded
+3390105:M 22 Dec 2026 05:35:11.556 * monotonic clock: POSIX clock_gettime
+3390105:M 22 Dec 2026 05:35:11.557 * Running mode=standalone, port=7279.
+3390105:M 22 Dec 2026 05:35:11.557 * Server initialized
+3390105:M 22 Dec 2026 05:35:11.561 * Loading RDB produced by version 8.6.2
+3390105:M 22 Dec 2026 05:35:11.561 * RDB age 45 seconds
+3390105:M 22 Dec 2026 05:35:11.561 * RDB memory usage when created 1.64 Mb
+3390105:M 22 Dec 2026 05:35:11.564 * Done loading RDB, keys loaded: 82, keys expired: 0.
+3390105:M 22 Dec 2026 05:35:11.564 * DB loaded from disk: 0.006 seconds
+3390105:M 22 Dec 2026 05:35:11.564 * Ready to accept connections tcp
+3390105:M 22 Dec 2026 05:35:11.564 # WARNING: Redis does not require authentication and is not protected by network restrictions. Redis will accept connections from any IP address on any network interface.
+3390105:M 22 Dec 2026 05:37:58.564 * BGSAVE done, 0 keys saved, 0 keys skipped, 88 bytes written.
+3390105:M 22 Dec 2026 05:37:58.568 * DB saved on disk
+3390105:M 22 Dec 2026 05:42:59.045 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 05:42:59.045 * Background saving started by pid 3394165
+3394165:C 22 Dec 2026 05:42:59.051 * BGSAVE done, 22 keys saved, 0 keys skipped, 15805 bytes written.
+3394165:C 22 Dec 2026 05:42:59.057 * DB saved on disk
+3394165:C 22 Dec 2026 05:42:59.058 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 05:42:59.146 * Background saving terminated with success
+3390105:M 22 Dec 2026 05:48:00.010 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 05:48:00.010 * Background saving started by pid 3397195
+3397195:C 22 Dec 2026 05:48:00.015 * BGSAVE done, 70 keys saved, 0 keys skipped, 102772 bytes written.
+3397195:C 22 Dec 2026 05:48:00.021 * DB saved on disk
+3397195:C 22 Dec 2026 05:48:00.022 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 05:48:00.111 * Background saving terminated with success
+3390105:M 22 Dec 2026 05:53:01.088 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 05:53:01.089 * Background saving started by pid 3400940
+3400940:C 22 Dec 2026 05:53:01.094 * BGSAVE done, 82 keys saved, 0 keys skipped, 138511 bytes written.
+3400940:C 22 Dec 2026 05:53:01.102 * DB saved on disk
+3400940:C 22 Dec 2026 05:53:01.103 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 05:53:01.189 * Background saving terminated with success
+3390105:M 22 Dec 2026 05:58:02.063 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 05:58:02.064 * Background saving started by pid 3403520
+3403520:C 22 Dec 2026 05:58:02.070 * BGSAVE done, 82 keys saved, 0 keys skipped, 149898 bytes written.
+3403520:C 22 Dec 2026 05:58:02.079 * DB saved on disk
+3403520:C 22 Dec 2026 05:58:02.080 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 05:58:02.165 * Background saving terminated with success
+3390105:M 22 Dec 2026 06:03:03.038 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 06:03:03.039 * Background saving started by pid 3407163
+3407163:C 22 Dec 2026 06:03:03.045 * BGSAVE done, 82 keys saved, 0 keys skipped, 165159 bytes written.
+3407163:C 22 Dec 2026 06:03:03.052 * DB saved on disk
+3407163:C 22 Dec 2026 06:03:03.052 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 06:03:03.139 * Background saving terminated with success
+3390105:M 22 Dec 2026 06:08:04.083 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 06:08:04.084 * Background saving started by pid 3410132
+3410132:C 22 Dec 2026 06:08:04.090 * BGSAVE done, 82 keys saved, 0 keys skipped, 177800 bytes written.
+3410132:C 22 Dec 2026 06:08:04.098 * DB saved on disk
+3410132:C 22 Dec 2026 06:08:04.098 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 06:08:04.185 * Background saving terminated with success
+3390105:M 22 Dec 2026 06:13:05.031 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 06:13:05.032 * Background saving started by pid 3413146
+3413146:C 22 Dec 2026 06:13:05.037 * BGSAVE done, 82 keys saved, 0 keys skipped, 188687 bytes written.
+3413146:C 22 Dec 2026 06:13:05.045 * DB saved on disk
+3413146:C 22 Dec 2026 06:13:05.045 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 06:13:05.133 * Background saving terminated with success
+3390105:M 22 Dec 2026 06:18:06.026 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 06:18:06.026 * Background saving started by pid 3415957
+3415957:C 22 Dec 2026 06:18:06.032 * BGSAVE done, 82 keys saved, 0 keys skipped, 197764 bytes written.
+3415957:C 22 Dec 2026 06:18:06.039 * DB saved on disk
+3415957:C 22 Dec 2026 06:18:06.040 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 06:18:06.127 * Background saving terminated with success
+3390105:M 22 Dec 2026 06:23:07.098 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 06:23:07.099 * Background saving started by pid 3419119
+3419119:C 22 Dec 2026 06:23:07.105 * BGSAVE done, 82 keys saved, 0 keys skipped, 211144 bytes written.
+3419119:C 22 Dec 2026 06:23:07.114 * DB saved on disk
+3419119:C 22 Dec 2026 06:23:07.115 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 06:23:07.200 * Background saving terminated with success
+3390105:M 22 Dec 2026 06:24:00.428 * BGSAVE done, 0 keys saved, 0 keys skipped, 88 bytes written.
+3390105:M 22 Dec 2026 06:24:00.431 * DB saved on disk
+3390105:M 22 Dec 2026 06:29:10.616 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 06:29:10.616 * Background saving started by pid 3420344
+3420344:C 22 Dec 2026 06:29:10.629 * BGSAVE done, 22 keys saved, 0 keys skipped, 5807 bytes written.
+3420344:C 22 Dec 2026 06:29:10.636 * DB saved on disk
+3420344:C 22 Dec 2026 06:29:10.636 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 06:29:10.717 * Background saving terminated with success
+3390105:M 22 Dec 2026 06:34:11.081 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 06:34:11.082 * Background saving started by pid 3421241
+3421241:C 22 Dec 2026 06:34:11.086 * BGSAVE done, 22 keys saved, 0 keys skipped, 21503 bytes written.
+3421241:C 22 Dec 2026 06:34:11.092 * DB saved on disk
+3421241:C 22 Dec 2026 06:34:11.093 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 06:34:11.182 * Background saving terminated with success
+3390105:M 22 Dec 2026 06:39:12.046 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 06:39:12.046 * Background saving started by pid 3422177
+3422177:C 22 Dec 2026 06:39:12.052 * BGSAVE done, 82 keys saved, 0 keys skipped, 123252 bytes written.
+3422177:C 22 Dec 2026 06:39:12.060 * DB saved on disk
+3422177:C 22 Dec 2026 06:39:12.060 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 06:39:12.147 * Background saving terminated with success
+3390105:M 22 Dec 2026 06:44:13.047 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 06:44:13.048 * Background saving started by pid 3423155
+3423155:C 22 Dec 2026 06:44:13.054 * BGSAVE done, 82 keys saved, 0 keys skipped, 140223 bytes written.
+3423155:C 22 Dec 2026 06:44:13.062 * DB saved on disk
+3423155:C 22 Dec 2026 06:44:13.062 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 06:44:13.149 * Background saving terminated with success
+3390105:M 22 Dec 2026 06:49:14.058 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 06:49:14.058 * Background saving started by pid 3424250
+3424250:C 22 Dec 2026 06:49:14.065 * BGSAVE done, 82 keys saved, 0 keys skipped, 157760 bytes written.
+3424250:C 22 Dec 2026 06:49:14.072 * DB saved on disk
+3424250:C 22 Dec 2026 06:49:14.073 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 06:49:14.159 * Background saving terminated with success
+3390105:M 22 Dec 2026 06:54:15.032 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 06:54:15.032 * Background saving started by pid 3425345
+3425345:C 22 Dec 2026 06:54:15.038 * BGSAVE done, 82 keys saved, 0 keys skipped, 173124 bytes written.
+3425345:C 22 Dec 2026 06:54:15.045 * DB saved on disk
+3425345:C 22 Dec 2026 06:54:15.046 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 06:54:15.133 * Background saving terminated with success
+3390105:M 22 Dec 2026 06:59:16.098 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 06:59:16.098 * Background saving started by pid 3426119
+3426119:C 22 Dec 2026 06:59:16.105 * BGSAVE done, 82 keys saved, 0 keys skipped, 188406 bytes written.
+3426119:C 22 Dec 2026 06:59:16.112 * DB saved on disk
+3426119:C 22 Dec 2026 06:59:16.113 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 06:59:16.199 * Background saving terminated with success
+3390105:M 22 Dec 2026 07:04:17.097 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 07:04:17.098 * Background saving started by pid 3427152
+3427152:C 22 Dec 2026 07:04:17.106 * BGSAVE done, 82 keys saved, 0 keys skipped, 203837 bytes written.
+3427152:C 22 Dec 2026 07:04:17.116 * DB saved on disk
+3427152:C 22 Dec 2026 07:04:17.116 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 07:04:17.199 * Background saving terminated with success
+3390105:M 22 Dec 2026 07:09:18.077 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 07:09:18.077 * Background saving started by pid 3428175
+3428175:C 22 Dec 2026 07:09:18.085 * BGSAVE done, 82 keys saved, 0 keys skipped, 219561 bytes written.
+3428175:C 22 Dec 2026 07:09:18.093 * DB saved on disk
+3428175:C 22 Dec 2026 07:09:18.093 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 07:09:18.178 * Background saving terminated with success
+3390105:M 22 Dec 2026 07:10:06.940 * BGSAVE done, 0 keys saved, 0 keys skipped, 88 bytes written.
+3390105:M 22 Dec 2026 07:10:06.944 * DB saved on disk
+3390105:M 22 Dec 2026 07:15:07.059 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 07:15:07.059 * Background saving started by pid 3430761
+3430761:C 22 Dec 2026 07:15:07.064 * BGSAVE done, 22 keys saved, 0 keys skipped, 10314 bytes written.
+3430761:C 22 Dec 2026 07:15:07.069 * DB saved on disk
+3430761:C 22 Dec 2026 07:15:07.070 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 07:15:07.160 * Background saving terminated with success
+3390105:M 22 Dec 2026 07:20:08.023 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 07:20:08.024 * Background saving started by pid 3434510
+3434510:C 22 Dec 2026 07:20:08.028 * BGSAVE done, 46 keys saved, 0 keys skipped, 64426 bytes written.
+3434510:C 22 Dec 2026 07:20:08.034 * DB saved on disk
+3434510:C 22 Dec 2026 07:20:08.034 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 07:20:08.124 * Background saving terminated with success
+3390105:M 22 Dec 2026 07:25:09.074 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 07:25:09.074 * Background saving started by pid 3437888
+3437888:C 22 Dec 2026 07:25:09.080 * BGSAVE done, 82 keys saved, 0 keys skipped, 135619 bytes written.
+3437888:C 22 Dec 2026 07:25:09.086 * DB saved on disk
+3437888:C 22 Dec 2026 07:25:09.087 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 07:25:09.176 * Background saving terminated with success
+3390105:M 22 Dec 2026 07:30:10.084 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 07:30:10.085 * Background saving started by pid 3441142
+3441142:C 22 Dec 2026 07:30:10.090 * BGSAVE done, 82 keys saved, 0 keys skipped, 147659 bytes written.
+3441142:C 22 Dec 2026 07:30:10.097 * DB saved on disk
+3441142:C 22 Dec 2026 07:30:10.098 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 07:30:10.186 * Background saving terminated with success
+3390105:M 22 Dec 2026 07:35:11.081 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 07:35:11.082 * Background saving started by pid 3444841
+3444841:C 22 Dec 2026 07:35:11.089 * BGSAVE done, 82 keys saved, 0 keys skipped, 166059 bytes written.
+3444841:C 22 Dec 2026 07:35:11.097 * DB saved on disk
+3444841:C 22 Dec 2026 07:35:11.098 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 07:35:11.183 * Background saving terminated with success
+3390105:M 22 Dec 2026 07:40:12.078 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 07:40:12.079 * Background saving started by pid 3448322
+3448322:C 22 Dec 2026 07:40:12.085 * BGSAVE done, 82 keys saved, 0 keys skipped, 184724 bytes written.
+3448322:C 22 Dec 2026 07:40:12.093 * DB saved on disk
+3448322:C 22 Dec 2026 07:40:12.093 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 07:40:12.180 * Background saving terminated with success
+3390105:M 22 Dec 2026 07:45:13.099 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 07:45:13.100 * Background saving started by pid 3451756
+3451756:C 22 Dec 2026 07:45:13.106 * BGSAVE done, 82 keys saved, 0 keys skipped, 200877 bytes written.
+3451756:C 22 Dec 2026 07:45:13.114 * DB saved on disk
+3451756:C 22 Dec 2026 07:45:13.115 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 07:45:13.201 * Background saving terminated with success
+3390105:M 22 Dec 2026 07:50:14.036 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 07:50:14.037 * Background saving started by pid 3455154
+3455154:C 22 Dec 2026 07:50:14.044 * BGSAVE done, 82 keys saved, 0 keys skipped, 216557 bytes written.
+3455154:C 22 Dec 2026 07:50:14.052 * DB saved on disk
+3455154:C 22 Dec 2026 07:50:14.052 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 07:50:14.138 * Background saving terminated with success
+3390105:M 22 Dec 2026 07:54:35.536 * BGSAVE done, 0 keys saved, 0 keys skipped, 88 bytes written.
+3390105:M 22 Dec 2026 07:54:35.540 * DB saved on disk
+3390105:M 22 Dec 2026 07:59:36.035 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 07:59:36.036 * Background saving started by pid 3458375
+3458375:C 22 Dec 2026 07:59:36.040 * BGSAVE done, 22 keys saved, 0 keys skipped, 9579 bytes written.
+3458375:C 22 Dec 2026 07:59:36.044 * DB saved on disk
+3458375:C 22 Dec 2026 07:59:36.045 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 07:59:36.136 * Background saving terminated with success
+3390105:M 22 Dec 2026 08:04:37.022 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 08:04:37.022 * Background saving started by pid 3459308
+3459308:C 22 Dec 2026 08:04:37.028 * BGSAVE done, 34 keys saved, 0 keys skipped, 44551 bytes written.
+3459308:C 22 Dec 2026 08:04:37.033 * DB saved on disk
+3459308:C 22 Dec 2026 08:04:37.033 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 08:04:37.123 * Background saving terminated with success
+3390105:M 22 Dec 2026 08:09:38.096 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 08:09:38.097 * Background saving started by pid 3460186
+3460186:C 22 Dec 2026 08:09:38.102 * BGSAVE done, 82 keys saved, 0 keys skipped, 132488 bytes written.
+3460186:C 22 Dec 2026 08:09:38.107 * DB saved on disk
+3460186:C 22 Dec 2026 08:09:38.108 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 08:09:38.197 * Background saving terminated with success
+3390105:M 22 Dec 2026 08:14:39.093 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 08:14:39.093 * Background saving started by pid 3461046
+3461046:C 22 Dec 2026 08:14:39.099 * BGSAVE done, 82 keys saved, 0 keys skipped, 144177 bytes written.
+3461046:C 22 Dec 2026 08:14:39.105 * DB saved on disk
+3461046:C 22 Dec 2026 08:14:39.106 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 08:14:39.194 * Background saving terminated with success
+3390105:M 22 Dec 2026 08:19:40.013 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 08:19:40.014 * Background saving started by pid 3462013
+3462013:C 22 Dec 2026 08:19:40.020 * BGSAVE done, 82 keys saved, 0 keys skipped, 156654 bytes written.
+3462013:C 22 Dec 2026 08:19:40.027 * DB saved on disk
+3462013:C 22 Dec 2026 08:19:40.027 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 08:19:40.114 * Background saving terminated with success
+3390105:M 22 Dec 2026 08:24:41.067 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 08:24:41.067 * Background saving started by pid 3463114
+3463114:C 22 Dec 2026 08:24:41.074 * BGSAVE done, 82 keys saved, 0 keys skipped, 171671 bytes written.
+3463114:C 22 Dec 2026 08:24:41.080 * DB saved on disk
+3463114:C 22 Dec 2026 08:24:41.081 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 08:24:41.169 * Background saving terminated with success
+3390105:M 22 Dec 2026 08:29:42.050 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 08:29:42.051 * Background saving started by pid 3464006
+3464006:C 22 Dec 2026 08:29:42.058 * BGSAVE done, 82 keys saved, 0 keys skipped, 186172 bytes written.
+3464006:C 22 Dec 2026 08:29:42.064 * DB saved on disk
+3464006:C 22 Dec 2026 08:29:42.065 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 08:29:42.152 * Background saving terminated with success
+3390105:M 22 Dec 2026 08:34:43.060 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 08:34:43.061 * Background saving started by pid 3465026
+3465026:C 22 Dec 2026 08:34:43.067 * BGSAVE done, 82 keys saved, 0 keys skipped, 198224 bytes written.
+3465026:C 22 Dec 2026 08:34:43.073 * DB saved on disk
+3465026:C 22 Dec 2026 08:34:43.074 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 08:34:43.162 * Background saving terminated with success
+3390105:M 22 Dec 2026 08:39:44.053 * 100 changes in 300 seconds. Saving...
+3390105:M 22 Dec 2026 08:39:44.054 * Background saving started by pid 3465980
+3465980:C 22 Dec 2026 08:39:44.061 * BGSAVE done, 82 keys saved, 0 keys skipped, 212763 bytes written.
+3465980:C 22 Dec 2026 08:39:44.067 * DB saved on disk
+3465980:C 22 Dec 2026 08:39:44.068 * Fork CoW for RDB: current 0 MB, peak 0 MB, average 0 MB
+3390105:M 22 Dec 2026 08:39:44.155 * Background saving terminated with success
+3390105:signal-handler (1797957665) Received SIGTERM scheduling shutdown...
+3390105:M 22 Dec 2026 08:41:05.571 * User requested shutdown...
+3390105:M 22 Dec 2026 08:41:05.571 * Saving the final RDB snapshot before exiting.
+3390105:M 22 Dec 2026 08:41:05.577 * BGSAVE done, 102 keys saved, 0 keys skipped, 215322 bytes written.
+3390105:M 22 Dec 2026 08:41:05.583 * DB saved on disk
+3390105:M 22 Dec 2026 08:41:05.583 # Redis is now ready to exit, bye bye...

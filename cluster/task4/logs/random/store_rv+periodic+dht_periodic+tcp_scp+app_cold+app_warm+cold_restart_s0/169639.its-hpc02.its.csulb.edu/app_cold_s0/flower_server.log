@@ -1,0 +1,335 @@
+2026-12-21 13:40:06,201 - INFO - Seeded global actor from fixed seed 12345
+2026-12-21 13:40:06,209 - INFO - Task4 server: 20 clients x 150 rounds, round_timeout=150.0, P1 gate ON
+2026-12-21 13:42:09,195 - INFO - [ROUND   1/150 | FIT ] clients=20/20 eval_return~+18.4 success=0.000 loss=15.002 cpu=24% net=12.30MB lat=123.0s
+2026-12-21 13:42:09,326 - INFO - [ROUND   1/150 | EVAL] clients=20/20 eval_return~+21.0 success=0.000 loss=0.000 cpu=40% net=5.76MB lat=0.1s
+2026-12-21 13:42:26,602 - INFO - [ROUND   2/150 | FIT ] clients=20/20 eval_return~+39.8 success=0.000 loss=2.038 cpu=53% net=11.70MB lat=17.3s
+2026-12-21 13:42:26,776 - INFO - [ROUND   2/150 | EVAL] clients=20/20 eval_return~+68.2 success=0.000 loss=0.000 cpu=36% net=5.76MB lat=0.2s
+2026-12-21 13:42:44,274 - INFO - [ROUND   3/150 | FIT ] clients=20/20 eval_return~+124.9 success=0.000 loss=5.540 cpu=53% net=12.29MB lat=17.5s
+2026-12-21 13:42:44,518 - INFO - [ROUND   3/150 | EVAL] clients=20/20 eval_return~+190.8 success=0.000 loss=0.000 cpu=37% net=5.76MB lat=0.2s
+2026-12-21 13:43:00,565 - INFO - [ROUND   4/150 | FIT ] clients=20/20 eval_return~+188.4 success=0.000 loss=9.812 cpu=53% net=11.65MB lat=16.0s
+2026-12-21 13:43:00,807 - INFO - [ROUND   4/150 | EVAL] clients=20/20 eval_return~+200.9 success=0.000 loss=0.000 cpu=37% net=5.75MB lat=0.2s
+2026-12-21 13:43:16,726 - INFO - [ROUND   5/150 | FIT ] clients=20/20 eval_return~+200.0 success=0.000 loss=13.819 cpu=53% net=11.89MB lat=15.9s
+2026-12-21 13:43:16,970 - INFO - [ROUND   5/150 | EVAL] clients=20/20 eval_return~+226.5 success=0.000 loss=0.000 cpu=37% net=5.75MB lat=0.2s
+2026-12-21 13:43:34,675 - INFO - [ROUND   6/150 | FIT ] clients=20/20 eval_return~+216.4 success=0.000 loss=17.119 cpu=53% net=11.70MB lat=17.7s
+2026-12-21 13:43:34,966 - INFO - [ROUND   6/150 | EVAL] clients=20/20 eval_return~+235.8 success=0.000 loss=0.000 cpu=37% net=5.75MB lat=0.3s
+2026-12-21 13:43:50,862 - INFO - [ROUND   7/150 | FIT ] clients=20/20 eval_return~+232.3 success=0.000 loss=19.294 cpu=53% net=11.71MB lat=15.9s
+2026-12-21 13:43:51,174 - INFO - [ROUND   7/150 | EVAL] clients=20/20 eval_return~+257.5 success=1.000 loss=0.000 cpu=37% net=5.75MB lat=0.3s
+2026-12-21 13:44:07,762 - INFO - [ROUND   8/150 | FIT ] clients=20/20 eval_return~+248.0 success=0.000 loss=21.090 cpu=53% net=11.73MB lat=16.6s
+2026-12-21 13:44:08,079 - INFO - [ROUND   8/150 | EVAL] clients=20/20 eval_return~+263.8 success=1.000 loss=0.000 cpu=37% net=5.75MB lat=0.3s
+2026-12-21 13:44:25,857 - INFO - [ROUND   9/150 | FIT ] clients=20/20 eval_return~+248.4 success=0.000 loss=22.204 cpu=53% net=11.90MB lat=17.8s
+2026-12-21 13:44:26,146 - INFO - [ROUND   9/150 | EVAL] clients=20/20 eval_return~+263.5 success=1.000 loss=0.000 cpu=36% net=5.75MB lat=0.3s
+2026-12-21 13:44:42,382 - INFO - [ROUND  10/150 | FIT ] clients=20/20 eval_return~+251.1 success=0.000 loss=23.026 cpu=53% net=11.75MB lat=16.2s
+2026-12-21 13:44:42,709 - INFO - [ROUND  10/150 | EVAL] clients=20/20 eval_return~+270.8 success=1.000 loss=0.000 cpu=37% net=5.75MB lat=0.3s
+2026-12-21 13:44:59,225 - INFO - [ROUND  11/150 | FIT ] clients=20/20 eval_return~+254.3 success=0.000 loss=23.056 cpu=53% net=11.66MB lat=16.5s
+2026-12-21 13:44:59,564 - INFO - [ROUND  11/150 | EVAL] clients=20/20 eval_return~+270.1 success=1.000 loss=0.000 cpu=37% net=5.75MB lat=0.3s
+2026-12-21 13:45:15,931 - INFO - [ROUND  12/150 | FIT ] clients=20/20 eval_return~+258.8 success=0.000 loss=23.382 cpu=53% net=11.87MB lat=16.4s
+2026-12-21 13:45:16,238 - INFO - [ROUND  12/150 | EVAL] clients=20/20 eval_return~+275.7 success=1.000 loss=0.000 cpu=38% net=5.75MB lat=0.3s
+2026-12-21 13:45:35,560 - INFO - [ROUND  13/150 | FIT ] clients=20/20 eval_return~+253.0 success=0.000 loss=23.327 cpu=53% net=11.75MB lat=19.3s
+2026-12-21 13:45:35,871 - INFO - [ROUND  13/150 | EVAL] clients=20/20 eval_return~+263.8 success=1.000 loss=0.000 cpu=36% net=5.75MB lat=0.3s
+2026-12-21 13:45:52,272 - INFO - [ROUND  14/150 | FIT ] clients=20/20 eval_return~+250.6 success=0.000 loss=23.234 cpu=53% net=11.78MB lat=16.4s
+2026-12-21 13:45:52,584 - INFO - [ROUND  14/150 | EVAL] clients=20/20 eval_return~+263.7 success=1.000 loss=0.000 cpu=37% net=5.76MB lat=0.3s
+2026-12-21 13:46:07,947 - INFO - [ROUND  15/150 | FIT ] clients=20/20 eval_return~+247.4 success=0.000 loss=23.715 cpu=53% net=11.63MB lat=15.4s
+2026-12-21 13:46:08,256 - INFO - [ROUND  15/150 | EVAL] clients=20/20 eval_return~+254.1 success=1.000 loss=0.000 cpu=38% net=5.77MB lat=0.3s
+2026-12-21 13:46:23,420 - INFO - [ROUND  16/150 | FIT ] clients=20/20 eval_return~+249.8 success=0.000 loss=24.604 cpu=53% net=11.94MB lat=15.2s
+2026-12-21 13:46:23,700 - INFO - [ROUND  16/150 | EVAL] clients=20/20 eval_return~+266.8 success=1.000 loss=0.000 cpu=38% net=5.75MB lat=0.3s
+2026-12-21 13:46:39,000 - INFO - [ROUND  17/150 | FIT ] clients=20/20 eval_return~+246.5 success=0.000 loss=24.607 cpu=53% net=11.64MB lat=15.3s
+2026-12-21 13:46:39,268 - INFO - [ROUND  17/150 | EVAL] clients=20/20 eval_return~+268.6 success=1.000 loss=0.000 cpu=39% net=5.76MB lat=0.3s
+2026-12-21 13:46:54,651 - INFO - [ROUND  18/150 | FIT ] clients=20/20 eval_return~+253.2 success=0.000 loss=24.217 cpu=53% net=11.79MB lat=15.4s
+2026-12-21 13:46:54,957 - INFO - [ROUND  18/150 | EVAL] clients=20/20 eval_return~+292.7 success=1.000 loss=0.000 cpu=39% net=5.76MB lat=0.3s
+2026-12-21 13:47:10,344 - INFO - [ROUND  19/150 | FIT ] clients=20/20 eval_return~+257.3 success=0.000 loss=23.801 cpu=53% net=12.00MB lat=15.4s
+2026-12-21 13:47:10,643 - INFO - [ROUND  19/150 | EVAL] clients=20/20 eval_return~+300.9 success=1.000 loss=0.000 cpu=38% net=5.75MB lat=0.3s
+2026-12-21 13:47:26,137 - INFO - [ROUND  20/150 | FIT ] clients=20/20 eval_return~+254.9 success=0.000 loss=24.707 cpu=53% net=11.71MB lat=15.5s
+2026-12-21 13:47:26,422 - INFO - [ROUND  20/150 | EVAL] clients=20/20 eval_return~+300.2 success=1.000 loss=0.000 cpu=38% net=5.76MB lat=0.3s
+2026-12-21 13:47:41,648 - INFO - [ROUND  21/150 | FIT ] clients=20/20 eval_return~+270.9 success=0.000 loss=24.567 cpu=53% net=11.90MB lat=15.2s
+2026-12-21 13:47:41,931 - INFO - [ROUND  21/150 | EVAL] clients=20/20 eval_return~+298.9 success=1.000 loss=0.000 cpu=38% net=5.75MB lat=0.3s
+2026-12-21 13:47:57,217 - INFO - [ROUND  22/150 | FIT ] clients=20/20 eval_return~+274.7 success=0.000 loss=24.311 cpu=53% net=11.65MB lat=15.3s
+2026-12-21 13:47:57,530 - INFO - [ROUND  22/150 | EVAL] clients=20/20 eval_return~+290.7 success=1.000 loss=0.000 cpu=38% net=5.77MB lat=0.3s
+2026-12-21 13:48:13,601 - INFO - [ROUND  23/150 | FIT ] clients=20/20 eval_return~+259.8 success=0.000 loss=23.847 cpu=53% net=12.08MB lat=16.1s
+2026-12-21 13:48:13,919 - INFO - [ROUND  23/150 | EVAL] clients=20/20 eval_return~+301.6 success=1.000 loss=0.000 cpu=38% net=5.75MB lat=0.3s
+2026-12-21 13:48:28,961 - INFO - [ROUND  24/150 | FIT ] clients=20/20 eval_return~+275.1 success=0.000 loss=23.812 cpu=53% net=11.63MB lat=15.0s
+2026-12-21 13:48:29,277 - INFO - [ROUND  24/150 | EVAL] clients=20/20 eval_return~+301.1 success=1.000 loss=0.000 cpu=39% net=5.75MB lat=0.3s
+2026-12-21 13:48:44,902 - INFO - [ROUND  25/150 | FIT ] clients=20/20 eval_return~+293.8 success=0.000 loss=23.626 cpu=53% net=11.87MB lat=15.6s
+2026-12-21 13:48:45,175 - INFO - [ROUND  25/150 | EVAL] clients=20/20 eval_return~+316.5 success=1.000 loss=0.000 cpu=38% net=5.75MB lat=0.3s
+2026-12-21 13:49:01,404 - INFO - [ROUND  26/150 | FIT ] clients=20/20 eval_return~+300.0 success=0.000 loss=23.619 cpu=53% net=11.73MB lat=16.2s
+2026-12-21 13:49:01,650 - INFO - [ROUND  26/150 | EVAL] clients=20/20 eval_return~+315.2 success=1.000 loss=0.000 cpu=38% net=5.77MB lat=0.2s
+2026-12-21 13:49:16,793 - INFO - [ROUND  27/150 | FIT ] clients=20/20 eval_return~+309.7 success=0.000 loss=23.649 cpu=53% net=12.19MB lat=15.1s
+2026-12-21 13:49:17,127 - INFO - [ROUND  27/150 | EVAL] clients=20/20 eval_return~+322.1 success=1.000 loss=0.000 cpu=39% net=5.75MB lat=0.3s
+2026-12-21 13:49:33,263 - INFO - [ROUND  28/150 | FIT ] clients=20/20 eval_return~+315.5 success=0.000 loss=23.458 cpu=53% net=11.65MB lat=16.1s
+2026-12-21 13:49:33,606 - INFO - [ROUND  28/150 | EVAL] clients=20/20 eval_return~+327.3 success=1.000 loss=0.000 cpu=38% net=5.76MB lat=0.3s
+2026-12-21 13:49:48,615 - INFO - [ROUND  29/150 | FIT ] clients=20/20 eval_return~+320.6 success=0.000 loss=23.243 cpu=53% net=11.94MB lat=15.0s
+2026-12-21 13:49:49,001 - INFO - [ROUND  29/150 | EVAL] clients=20/20 eval_return~+329.0 success=1.000 loss=0.000 cpu=39% net=5.76MB lat=0.4s
+2026-12-21 13:50:04,053 - INFO - round 30 fit: 16 results, 4 failures
+2026-12-21 13:50:04,063 - INFO - [ROUND  30/150 | FIT ] clients=16/20 eval_return~+305.9 success=0.000 loss=23.586 cpu=51% net=10.69MB lat=15.1s
+2026-12-21 13:50:31,868 - INFO - [ROUND  30/150 | EVAL] clients=20/20 eval_return~+326.3 success=1.000 loss=0.000 cpu=35% net=6.78MB lat=27.8s
+2026-12-21 13:50:48,886 - INFO - round 31 fit: 16 results, 4 failures
+2026-12-21 13:50:48,895 - INFO - [ROUND  31/150 | FIT ] clients=16/20 eval_return~+288.1 success=0.000 loss=21.826 cpu=52% net=11.04MB lat=17.0s
+2026-12-21 13:50:49,304 - INFO - [ROUND  31/150 | EVAL] clients=20/20 eval_return~+320.8 success=1.000 loss=0.000 cpu=36% net=5.75MB lat=0.4s
+2026-12-21 13:51:07,987 - INFO - round 32 fit: 16 results, 4 failures
+2026-12-21 13:51:07,997 - INFO - [ROUND  32/150 | FIT ] clients=16/20 eval_return~+227.7 success=0.000 loss=17.490 cpu=58% net=10.79MB lat=18.7s
+2026-12-21 13:51:24,987 - INFO - [ROUND  32/150 | EVAL] clients=20/20 eval_return~+342.8 success=1.000 loss=0.000 cpu=39% net=6.60MB lat=17.0s
+2026-12-21 13:51:41,654 - INFO - round 33 fit: 16 results, 4 failures
+2026-12-21 13:51:41,663 - INFO - [ROUND  33/150 | FIT ] clients=16/20 eval_return~+216.2 success=0.000 loss=15.083 cpu=61% net=11.04MB lat=16.7s
+2026-12-21 13:51:42,036 - INFO - [ROUND  33/150 | EVAL] clients=20/20 eval_return~+320.1 success=1.000 loss=0.000 cpu=42% net=5.77MB lat=0.4s
+2026-12-21 13:52:00,971 - INFO - round 34 fit: 16 results, 4 failures
+2026-12-21 13:52:00,982 - INFO - [ROUND  34/150 | FIT ] clients=16/20 eval_return~+220.5 success=0.000 loss=13.793 cpu=63% net=10.79MB lat=18.9s
+2026-12-21 13:52:01,403 - INFO - [ROUND  34/150 | EVAL] clients=20/20 eval_return~+302.8 success=1.000 loss=0.000 cpu=46% net=5.76MB lat=0.4s
+2026-12-21 13:52:18,391 - INFO - [ROUND  35/150 | FIT ] clients=20/20 eval_return~+248.6 success=0.000 loss=16.246 cpu=64% net=12.46MB lat=17.0s
+2026-12-21 13:52:18,833 - INFO - [ROUND  35/150 | EVAL] clients=20/20 eval_return~+303.9 success=1.000 loss=0.000 cpu=49% net=5.75MB lat=0.4s
+2026-12-21 13:52:41,557 - INFO - [ROUND  36/150 | FIT ] clients=20/20 eval_return~+263.7 success=0.000 loss=17.671 cpu=64% net=12.08MB lat=22.7s
+2026-12-21 13:52:41,906 - INFO - [ROUND  36/150 | EVAL] clients=20/20 eval_return~+298.9 success=1.000 loss=0.000 cpu=47% net=5.75MB lat=0.3s
+2026-12-21 13:53:05,166 - INFO - [ROUND  37/150 | FIT ] clients=20/20 eval_return~+282.8 success=0.000 loss=19.479 cpu=64% net=11.83MB lat=23.3s
+2026-12-21 13:53:05,568 - INFO - [ROUND  37/150 | EVAL] clients=20/20 eval_return~+312.3 success=1.000 loss=0.000 cpu=47% net=5.75MB lat=0.4s
+2026-12-21 13:53:26,798 - INFO - [ROUND  38/150 | FIT ] clients=20/20 eval_return~+306.8 success=0.000 loss=20.639 cpu=64% net=12.45MB lat=21.2s
+2026-12-21 13:53:27,504 - INFO - [ROUND  38/150 | EVAL] clients=20/20 eval_return~+318.6 success=1.000 loss=0.000 cpu=47% net=5.77MB lat=0.7s
+2026-12-21 13:53:51,354 - INFO - [ROUND  39/150 | FIT ] clients=20/20 eval_return~+306.6 success=0.000 loss=22.474 cpu=64% net=12.12MB lat=23.8s
+2026-12-21 13:53:51,716 - INFO - [ROUND  39/150 | EVAL] clients=20/20 eval_return~+318.6 success=1.000 loss=0.000 cpu=47% net=5.75MB lat=0.4s
+2026-12-21 13:54:17,545 - INFO - [ROUND  40/150 | FIT ] clients=20/20 eval_return~+332.8 success=0.000 loss=24.616 cpu=64% net=12.70MB lat=25.8s
+2026-12-21 13:54:17,991 - INFO - [ROUND  40/150 | EVAL] clients=20/20 eval_return~+321.8 success=1.000 loss=0.000 cpu=47% net=5.76MB lat=0.4s
+2026-12-21 13:54:38,757 - INFO - [ROUND  41/150 | FIT ] clients=20/20 eval_return~+328.0 success=0.000 loss=26.160 cpu=64% net=11.75MB lat=20.8s
+2026-12-21 13:54:39,126 - INFO - [ROUND  41/150 | EVAL] clients=20/20 eval_return~+325.9 success=1.000 loss=0.000 cpu=47% net=5.75MB lat=0.4s
+2026-12-21 13:55:01,812 - INFO - [ROUND  42/150 | FIT ] clients=20/20 eval_return~+303.7 success=0.000 loss=28.141 cpu=64% net=12.20MB lat=22.7s
+2026-12-21 13:55:02,204 - INFO - [ROUND  42/150 | EVAL] clients=20/20 eval_return~+323.1 success=1.000 loss=0.000 cpu=48% net=5.75MB lat=0.4s
+2026-12-21 13:55:22,381 - INFO - [ROUND  43/150 | FIT ] clients=20/20 eval_return~+322.6 success=0.000 loss=28.755 cpu=64% net=12.61MB lat=20.2s
+2026-12-21 13:55:22,760 - INFO - [ROUND  43/150 | EVAL] clients=20/20 eval_return~+327.9 success=1.000 loss=0.000 cpu=48% net=5.77MB lat=0.4s
+2026-12-21 13:55:46,080 - INFO - [ROUND  44/150 | FIT ] clients=20/20 eval_return~+362.5 success=0.000 loss=28.918 cpu=64% net=12.22MB lat=23.3s
+2026-12-21 13:55:46,484 - INFO - [ROUND  44/150 | EVAL] clients=20/20 eval_return~+352.3 success=1.000 loss=0.000 cpu=47% net=5.75MB lat=0.4s
+2026-12-21 13:56:09,871 - INFO - [ROUND  45/150 | FIT ] clients=20/20 eval_return~+351.2 success=0.000 loss=28.577 cpu=64% net=12.20MB lat=23.4s
+2026-12-21 13:56:10,261 - INFO - [ROUND  45/150 | EVAL] clients=20/20 eval_return~+357.2 success=1.000 loss=0.000 cpu=47% net=6.22MB lat=0.4s
+2026-12-21 13:56:33,701 - INFO - [ROUND  46/150 | FIT ] clients=20/20 eval_return~+348.5 success=0.000 loss=28.766 cpu=64% net=11.77MB lat=23.4s
+2026-12-21 13:56:34,175 - INFO - [ROUND  46/150 | EVAL] clients=20/20 eval_return~+368.6 success=1.000 loss=0.000 cpu=48% net=5.77MB lat=0.5s
+2026-12-21 13:56:59,372 - INFO - [ROUND  47/150 | FIT ] clients=20/20 eval_return~+360.9 success=0.000 loss=28.597 cpu=64% net=12.21MB lat=25.2s
+2026-12-21 13:56:59,874 - INFO - [ROUND  47/150 | EVAL] clients=20/20 eval_return~+351.3 success=1.000 loss=0.000 cpu=48% net=5.77MB lat=0.5s
+2026-12-21 13:57:23,235 - INFO - [ROUND  48/150 | FIT ] clients=20/20 eval_return~+355.2 success=0.000 loss=28.238 cpu=64% net=12.68MB lat=23.4s
+2026-12-21 13:57:23,619 - INFO - [ROUND  48/150 | EVAL] clients=20/20 eval_return~+354.0 success=1.000 loss=0.000 cpu=47% net=5.76MB lat=0.4s
+2026-12-21 13:57:47,811 - INFO - [ROUND  49/150 | FIT ] clients=20/20 eval_return~+349.0 success=0.000 loss=28.738 cpu=64% net=12.22MB lat=24.2s
+2026-12-21 13:57:48,231 - INFO - [ROUND  49/150 | EVAL] clients=20/20 eval_return~+367.5 success=1.000 loss=0.000 cpu=47% net=5.77MB lat=0.4s
+2026-12-21 13:58:14,718 - INFO - [ROUND  50/150 | FIT ] clients=20/20 eval_return~+377.3 success=0.000 loss=28.674 cpu=64% net=12.77MB lat=26.5s
+2026-12-21 13:58:15,218 - INFO - [ROUND  50/150 | EVAL] clients=20/20 eval_return~+410.0 success=1.000 loss=0.000 cpu=47% net=5.76MB lat=0.5s
+2026-12-21 13:58:41,618 - INFO - [ROUND  51/150 | FIT ] clients=20/20 eval_return~+358.5 success=0.000 loss=29.854 cpu=64% net=12.24MB lat=26.4s
+2026-12-21 13:58:42,129 - INFO - [ROUND  51/150 | EVAL] clients=20/20 eval_return~+349.1 success=1.000 loss=0.000 cpu=48% net=5.76MB lat=0.5s
+2026-12-21 13:59:04,407 - INFO - [ROUND  52/150 | FIT ] clients=20/20 eval_return~+383.4 success=0.000 loss=30.798 cpu=64% net=11.74MB lat=22.3s
+2026-12-21 13:59:04,948 - INFO - [ROUND  52/150 | EVAL] clients=20/20 eval_return~+384.7 success=1.000 loss=0.000 cpu=47% net=5.75MB lat=0.5s
+2026-12-21 13:59:28,496 - INFO - [ROUND  53/150 | FIT ] clients=20/20 eval_return~+381.9 success=0.000 loss=30.464 cpu=64% net=12.93MB lat=23.5s
+2026-12-21 13:59:29,043 - INFO - [ROUND  53/150 | EVAL] clients=20/20 eval_return~+388.8 success=1.000 loss=0.000 cpu=47% net=5.75MB lat=0.5s
+2026-12-21 13:59:52,034 - INFO - [ROUND  54/150 | FIT ] clients=20/20 eval_return~+391.2 success=0.000 loss=30.627 cpu=64% net=12.23MB lat=23.0s
+2026-12-21 13:59:52,521 - INFO - [ROUND  54/150 | EVAL] clients=20/20 eval_return~+452.0 success=1.000 loss=0.000 cpu=48% net=5.75MB lat=0.5s
+2026-12-21 14:00:19,241 - INFO - [ROUND  55/150 | FIT ] clients=20/20 eval_return~+434.8 success=0.000 loss=31.910 cpu=64% net=13.40MB lat=26.7s
+2026-12-21 14:00:19,771 - INFO - [ROUND  55/150 | EVAL] clients=20/20 eval_return~+467.5 success=1.000 loss=0.000 cpu=47% net=5.76MB lat=0.5s
+2026-12-21 14:00:41,595 - INFO - [ROUND  56/150 | FIT ] clients=20/20 eval_return~+432.5 success=0.000 loss=31.583 cpu=64% net=12.24MB lat=21.8s
+2026-12-21 14:00:42,272 - INFO - [ROUND  56/150 | EVAL] clients=20/20 eval_return~+620.2 success=1.000 loss=0.000 cpu=47% net=5.76MB lat=0.7s
+2026-12-21 14:01:06,630 - INFO - [ROUND  57/150 | FIT ] clients=20/20 eval_return~+412.4 success=0.000 loss=32.534 cpu=64% net=11.77MB lat=24.4s
+2026-12-21 14:01:07,191 - INFO - [ROUND  57/150 | EVAL] clients=20/20 eval_return~+541.4 success=1.000 loss=0.000 cpu=48% net=5.75MB lat=0.6s
+2026-12-21 14:01:31,089 - INFO - [ROUND  58/150 | FIT ] clients=20/20 eval_return~+490.4 success=0.000 loss=32.085 cpu=64% net=12.88MB lat=23.9s
+2026-12-21 14:01:31,562 - INFO - [ROUND  58/150 | EVAL] clients=20/20 eval_return~+548.1 success=1.000 loss=0.000 cpu=47% net=5.75MB lat=0.5s
+2026-12-21 14:01:54,884 - INFO - [ROUND  59/150 | FIT ] clients=20/20 eval_return~+485.9 success=0.000 loss=31.446 cpu=64% net=12.28MB lat=23.3s
+2026-12-21 14:01:55,506 - INFO - [ROUND  59/150 | EVAL] clients=20/20 eval_return~+620.8 success=1.000 loss=0.000 cpu=48% net=5.76MB lat=0.6s
+2026-12-21 14:02:20,614 - INFO - round 60 fit: 16 results, 4 failures
+2026-12-21 14:02:20,623 - INFO - [ROUND  60/150 | FIT ] clients=16/20 eval_return~+443.3 success=0.000 loss=29.242 cpu=59% net=11.99MB lat=25.1s
+2026-12-21 14:02:26,436 - INFO - [ROUND  60/150 | EVAL] clients=20/20 eval_return~+633.0 success=1.000 loss=0.000 cpu=44% net=5.91MB lat=5.8s
+2026-12-21 14:02:27,743 - WARNING - dropping ghost client ipv4:172.16.32.14:59828 (robot_011 killed 1.3s after its last result)
+2026-12-21 14:02:45,812 - INFO - round 61 fit: 16 results, 4 failures
+2026-12-21 14:02:45,821 - INFO - [ROUND  61/150 | FIT ] clients=16/20 eval_return~+466.2 success=0.000 loss=27.927 cpu=55% net=11.34MB lat=19.4s
+2026-12-21 14:03:00,020 - INFO - [ROUND  61/150 | EVAL] clients=20/20 eval_return~+646.3 success=1.000 loss=0.000 cpu=36% net=5.95MB lat=14.2s
+2026-12-21 14:03:15,991 - INFO - round 62 fit: 16 results, 4 failures
+2026-12-21 14:03:16,000 - INFO - [ROUND  62/150 | FIT ] clients=16/20 eval_return~+504.7 success=0.000 loss=26.236 cpu=56% net=12.03MB lat=16.0s
+2026-12-21 14:03:16,314 - INFO - [ROUND  62/150 | EVAL] clients=20/20 eval_return~+591.4 success=1.000 loss=0.000 cpu=34% net=5.76MB lat=0.3s
+2026-12-21 14:03:31,297 - INFO - round 63 fit: 16 results, 4 failures
+2026-12-21 14:03:31,307 - INFO - [ROUND  63/150 | FIT ] clients=16/20 eval_return~+599.9 success=0.000 loss=29.901 cpu=50% net=10.76MB lat=15.0s
+2026-12-21 14:03:31,714 - INFO - [ROUND  63/150 | EVAL] clients=20/20 eval_return~+808.3 success=1.000 loss=0.000 cpu=36% net=5.76MB lat=0.4s
+2026-12-21 14:03:49,097 - INFO - round 64 fit: 16 results, 4 failures
+2026-12-21 14:03:49,106 - INFO - [ROUND  64/150 | FIT ] clients=16/20 eval_return~+516.0 success=0.000 loss=26.299 cpu=43% net=11.36MB lat=17.4s
+2026-12-21 14:03:49,473 - INFO - [ROUND  64/150 | EVAL] clients=20/20 eval_return~+711.6 success=1.000 loss=0.000 cpu=21% net=5.76MB lat=0.4s
+2026-12-21 14:04:06,605 - INFO - [ROUND  65/150 | FIT ] clients=20/20 eval_return~+475.8 success=0.000 loss=27.238 cpu=41% net=11.67MB lat=17.1s
+2026-12-21 14:04:06,938 - INFO - [ROUND  65/150 | EVAL] clients=20/20 eval_return~+607.9 success=1.000 loss=0.000 cpu=24% net=5.75MB lat=0.3s
+2026-12-21 14:04:24,314 - INFO - [ROUND  66/150 | FIT ] clients=20/20 eval_return~+563.5 success=0.000 loss=26.572 cpu=45% net=13.13MB lat=17.4s
+2026-12-21 14:04:24,657 - INFO - [ROUND  66/150 | EVAL] clients=20/20 eval_return~+673.0 success=1.000 loss=0.000 cpu=22% net=5.76MB lat=0.3s
+2026-12-21 14:04:42,344 - INFO - [ROUND  67/150 | FIT ] clients=20/20 eval_return~+500.7 success=0.000 loss=26.460 cpu=44% net=12.29MB lat=17.7s
+2026-12-21 14:04:42,650 - INFO - [ROUND  67/150 | EVAL] clients=20/20 eval_return~+584.0 success=1.000 loss=0.000 cpu=22% net=5.76MB lat=0.3s
+2026-12-21 14:05:01,112 - INFO - [ROUND  68/150 | FIT ] clients=20/20 eval_return~+505.5 success=0.000 loss=27.040 cpu=45% net=11.69MB lat=18.5s
+2026-12-21 14:05:01,447 - INFO - [ROUND  68/150 | EVAL] clients=20/20 eval_return~+621.9 success=1.000 loss=0.000 cpu=22% net=5.77MB lat=0.3s
+2026-12-21 14:05:18,848 - INFO - [ROUND  69/150 | FIT ] clients=20/20 eval_return~+546.7 success=0.000 loss=27.693 cpu=44% net=13.07MB lat=17.4s
+2026-12-21 14:05:19,160 - INFO - [ROUND  69/150 | EVAL] clients=20/20 eval_return~+560.9 success=1.000 loss=0.000 cpu=22% net=5.76MB lat=0.3s
+2026-12-21 14:05:36,093 - INFO - [ROUND  70/150 | FIT ] clients=20/20 eval_return~+543.5 success=0.000 loss=27.939 cpu=44% net=11.67MB lat=16.9s
+2026-12-21 14:05:36,420 - INFO - [ROUND  70/150 | EVAL] clients=20/20 eval_return~+578.1 success=1.000 loss=0.000 cpu=23% net=5.76MB lat=0.3s
+2026-12-21 14:05:53,244 - INFO - [ROUND  71/150 | FIT ] clients=20/20 eval_return~+547.7 success=0.000 loss=28.725 cpu=44% net=12.30MB lat=16.8s
+2026-12-21 14:05:53,559 - INFO - [ROUND  71/150 | EVAL] clients=20/20 eval_return~+606.5 success=1.000 loss=0.000 cpu=23% net=5.77MB lat=0.3s
+2026-12-21 14:06:10,032 - INFO - [ROUND  72/150 | FIT ] clients=20/20 eval_return~+572.3 success=0.000 loss=28.877 cpu=44% net=12.31MB lat=16.5s
+2026-12-21 14:06:10,387 - INFO - [ROUND  72/150 | EVAL] clients=20/20 eval_return~+716.5 success=1.000 loss=0.000 cpu=23% net=6.51MB lat=0.4s
+2026-12-21 14:06:26,298 - INFO - [ROUND  73/150 | FIT ] clients=20/20 eval_return~+580.7 success=0.000 loss=29.733 cpu=44% net=11.72MB lat=15.9s
+2026-12-21 14:06:26,640 - INFO - [ROUND  73/150 | EVAL] clients=20/20 eval_return~+667.6 success=1.000 loss=0.000 cpu=23% net=5.77MB lat=0.3s
+2026-12-21 14:06:43,618 - INFO - [ROUND  74/150 | FIT ] clients=20/20 eval_return~+630.2 success=0.000 loss=29.983 cpu=44% net=12.36MB lat=17.0s
+2026-12-21 14:06:43,973 - INFO - [ROUND  74/150 | EVAL] clients=20/20 eval_return~+705.4 success=1.000 loss=0.000 cpu=23% net=5.76MB lat=0.4s
+2026-12-21 14:06:59,817 - INFO - [ROUND  75/150 | FIT ] clients=20/20 eval_return~+621.3 success=0.000 loss=30.616 cpu=44% net=11.66MB lat=15.8s
+2026-12-21 14:07:00,163 - INFO - [ROUND  75/150 | EVAL] clients=20/20 eval_return~+705.8 success=1.000 loss=0.000 cpu=23% net=5.76MB lat=0.3s
+2026-12-21 14:07:17,106 - INFO - [ROUND  76/150 | FIT ] clients=20/20 eval_return~+673.5 success=0.000 loss=30.488 cpu=45% net=13.15MB lat=16.9s
+2026-12-21 14:07:17,450 - INFO - [ROUND  76/150 | EVAL] clients=20/20 eval_return~+721.4 success=1.000 loss=0.000 cpu=22% net=5.76MB lat=0.3s
+2026-12-21 14:07:33,900 - INFO - [ROUND  77/150 | FIT ] clients=20/20 eval_return~+619.4 success=0.000 loss=30.915 cpu=45% net=11.68MB lat=16.4s
+2026-12-21 14:07:34,266 - INFO - [ROUND  77/150 | EVAL] clients=20/20 eval_return~+788.0 success=1.000 loss=0.000 cpu=22% net=5.75MB lat=0.4s
+2026-12-21 14:07:50,977 - INFO - [ROUND  78/150 | FIT ] clients=20/20 eval_return~+656.1 success=0.000 loss=30.921 cpu=45% net=12.46MB lat=16.7s
+2026-12-21 14:07:51,340 - INFO - [ROUND  78/150 | EVAL] clients=20/20 eval_return~+780.1 success=1.000 loss=0.000 cpu=23% net=5.75MB lat=0.4s
+2026-12-21 14:08:07,292 - INFO - [ROUND  79/150 | FIT ] clients=20/20 eval_return~+696.0 success=0.000 loss=30.624 cpu=45% net=11.66MB lat=15.9s
+2026-12-21 14:08:07,663 - INFO - [ROUND  79/150 | EVAL] clients=20/20 eval_return~+789.0 success=1.000 loss=0.000 cpu=23% net=5.76MB lat=0.4s
+2026-12-21 14:08:24,586 - INFO - [ROUND  80/150 | FIT ] clients=20/20 eval_return~+769.0 success=0.000 loss=30.449 cpu=45% net=13.74MB lat=16.9s
+2026-12-21 14:08:24,936 - INFO - [ROUND  80/150 | EVAL] clients=20/20 eval_return~+756.5 success=1.000 loss=0.000 cpu=22% net=5.77MB lat=0.3s
+2026-12-21 14:08:42,207 - INFO - [ROUND  81/150 | FIT ] clients=20/20 eval_return~+670.6 success=0.000 loss=30.404 cpu=45% net=12.42MB lat=17.3s
+2026-12-21 14:08:42,555 - INFO - [ROUND  81/150 | EVAL] clients=20/20 eval_return~+732.6 success=1.000 loss=0.000 cpu=23% net=5.75MB lat=0.3s
+2026-12-21 14:09:00,726 - INFO - [ROUND  82/150 | FIT ] clients=20/20 eval_return~+680.8 success=0.000 loss=29.816 cpu=45% net=11.69MB lat=18.2s
+2026-12-21 14:09:01,147 - INFO - [ROUND  82/150 | EVAL] clients=20/20 eval_return~+893.0 success=1.000 loss=0.000 cpu=22% net=5.77MB lat=0.4s
+2026-12-21 14:09:18,982 - INFO - [ROUND  83/150 | FIT ] clients=20/20 eval_return~+707.0 success=0.000 loss=30.510 cpu=44% net=13.40MB lat=17.8s
+2026-12-21 14:09:19,334 - INFO - [ROUND  83/150 | EVAL] clients=20/20 eval_return~+762.5 success=1.000 loss=0.000 cpu=23% net=5.76MB lat=0.3s
+2026-12-21 14:09:36,052 - INFO - [ROUND  84/150 | FIT ] clients=20/20 eval_return~+747.8 success=0.000 loss=30.753 cpu=44% net=11.67MB lat=16.7s
+2026-12-21 14:09:36,485 - INFO - [ROUND  84/150 | EVAL] clients=20/20 eval_return~+914.9 success=1.000 loss=0.000 cpu=24% net=5.75MB lat=0.4s
+2026-12-21 14:09:53,866 - INFO - [ROUND  85/150 | FIT ] clients=20/20 eval_return~+804.0 success=0.000 loss=30.370 cpu=44% net=12.38MB lat=17.4s
+2026-12-21 14:09:54,466 - INFO - [ROUND  85/150 | EVAL] clients=20/20 eval_return~+1392.0 success=1.000 loss=0.000 cpu=24% net=5.76MB lat=0.6s
+2026-12-21 14:10:10,918 - INFO - [ROUND  86/150 | FIT ] clients=20/20 eval_return~+783.3 success=0.000 loss=30.531 cpu=44% net=13.23MB lat=16.4s
+2026-12-21 14:10:11,649 - INFO - [ROUND  86/150 | EVAL] clients=20/20 eval_return~+1761.0 success=1.000 loss=0.000 cpu=25% net=5.77MB lat=0.7s
+2026-12-21 14:10:30,032 - INFO - [ROUND  87/150 | FIT ] clients=20/20 eval_return~+698.5 success=0.000 loss=30.988 cpu=44% net=11.68MB lat=18.4s
+2026-12-21 14:10:30,821 - INFO - [ROUND  87/150 | EVAL] clients=20/20 eval_return~+1591.7 success=1.000 loss=0.000 cpu=24% net=5.77MB lat=0.8s
+2026-12-21 14:10:48,369 - INFO - [ROUND  88/150 | FIT ] clients=20/20 eval_return~+773.7 success=0.000 loss=31.036 cpu=44% net=12.37MB lat=17.5s
+2026-12-21 14:10:48,955 - INFO - [ROUND  88/150 | EVAL] clients=20/20 eval_return~+1348.7 success=1.000 loss=0.000 cpu=24% net=5.75MB lat=0.6s
+2026-12-21 14:11:06,184 - INFO - [ROUND  89/150 | FIT ] clients=20/20 eval_return~+812.6 success=0.000 loss=31.190 cpu=44% net=11.68MB lat=17.2s
+2026-12-21 14:11:06,828 - INFO - [ROUND  89/150 | EVAL] clients=20/20 eval_return~+1483.4 success=1.000 loss=0.000 cpu=24% net=5.77MB lat=0.6s
+2026-12-21 14:11:24,891 - INFO - round 90 fit: 16 results, 4 failures
+2026-12-21 14:11:24,901 - INFO - [ROUND  90/150 | FIT ] clients=16/20 eval_return~+954.5 success=0.000 loss=30.760 cpu=43% net=12.41MB lat=18.1s
+2026-12-21 14:11:37,031 - INFO - [ROUND  90/150 | EVAL] clients=20/20 eval_return~+1111.1 success=1.000 loss=0.000 cpu=20% net=5.93MB lat=12.1s
+2026-12-21 14:11:53,553 - INFO - round 91 fit: 16 results, 4 failures
+2026-12-21 14:11:53,563 - INFO - [ROUND  91/150 | FIT ] clients=16/20 eval_return~+935.7 success=0.000 loss=30.326 cpu=40% net=11.44MB lat=16.5s
+2026-12-21 14:12:20,617 - INFO - [ROUND  91/150 | EVAL] clients=20/20 eval_return~+1297.0 success=1.000 loss=0.000 cpu=21% net=7.82MB lat=27.1s
+2026-12-21 14:12:36,349 - INFO - round 92 fit: 16 results, 4 failures
+2026-12-21 14:12:36,359 - INFO - [ROUND  92/150 | FIT ] clients=16/20 eval_return~+787.9 success=0.000 loss=26.322 cpu=43% net=10.78MB lat=15.7s
+2026-12-21 14:12:36,913 - INFO - [ROUND  92/150 | EVAL] clients=20/20 eval_return~+1197.4 success=1.000 loss=0.000 cpu=24% net=5.77MB lat=0.6s
+2026-12-21 14:12:54,267 - INFO - round 93 fit: 16 results, 4 failures
+2026-12-21 14:12:54,277 - INFO - [ROUND  93/150 | FIT ] clients=16/20 eval_return~+825.5 success=0.000 loss=28.629 cpu=48% net=11.45MB lat=17.4s
+2026-12-21 14:12:54,684 - INFO - [ROUND  93/150 | EVAL] clients=20/20 eval_return~+886.4 success=1.000 loss=0.000 cpu=27% net=5.77MB lat=0.4s
+2026-12-21 14:13:12,672 - INFO - round 94 fit: 16 results, 4 failures
+2026-12-21 14:13:12,682 - INFO - [ROUND  94/150 | FIT ] clients=16/20 eval_return~+588.1 success=0.000 loss=23.710 cpu=47% net=12.93MB lat=18.0s
+2026-12-21 14:13:13,132 - INFO - [ROUND  94/150 | EVAL] clients=20/20 eval_return~+984.2 success=1.000 loss=0.000 cpu=28% net=5.80MB lat=0.4s
+2026-12-21 14:13:33,151 - INFO - [ROUND  95/150 | FIT ] clients=20/20 eval_return~+616.6 success=0.000 loss=25.044 cpu=52% net=11.80MB lat=20.0s
+2026-12-21 14:13:33,568 - INFO - [ROUND  95/150 | EVAL] clients=20/20 eval_return~+888.8 success=1.000 loss=0.000 cpu=32% net=5.76MB lat=0.4s
+2026-12-21 14:13:54,334 - INFO - [ROUND  96/150 | FIT ] clients=20/20 eval_return~+687.5 success=0.000 loss=26.700 cpu=52% net=12.43MB lat=20.8s
+2026-12-21 14:13:54,746 - INFO - [ROUND  96/150 | EVAL] clients=20/20 eval_return~+864.0 success=1.000 loss=0.000 cpu=32% net=5.77MB lat=0.4s
+2026-12-21 14:14:15,922 - INFO - [ROUND  97/150 | FIT ] clients=20/20 eval_return~+824.8 success=0.000 loss=26.790 cpu=52% net=13.74MB lat=21.2s
+2026-12-21 14:14:16,362 - INFO - [ROUND  97/150 | EVAL] clients=20/20 eval_return~+938.7 success=1.000 loss=0.000 cpu=32% net=5.75MB lat=0.4s
+2026-12-21 14:14:37,636 - INFO - [ROUND  98/150 | FIT ] clients=20/20 eval_return~+693.5 success=0.000 loss=27.242 cpu=52% net=11.83MB lat=21.3s
+2026-12-21 14:14:38,175 - INFO - [ROUND  98/150 | EVAL] clients=20/20 eval_return~+1229.1 success=1.000 loss=0.000 cpu=32% net=5.77MB lat=0.5s
+2026-12-21 14:14:58,937 - INFO - [ROUND  99/150 | FIT ] clients=20/20 eval_return~+786.7 success=0.000 loss=28.267 cpu=52% net=12.46MB lat=20.8s
+2026-12-21 14:14:59,529 - INFO - [ROUND  99/150 | EVAL] clients=20/20 eval_return~+1308.5 success=1.000 loss=0.000 cpu=32% net=5.76MB lat=0.6s
+2026-12-21 14:15:20,798 - INFO - [ROUND 100/150 | FIT ] clients=20/20 eval_return~+773.7 success=0.000 loss=28.708 cpu=52% net=13.45MB lat=21.3s
+2026-12-21 14:15:21,371 - INFO - [ROUND 100/150 | EVAL] clients=20/20 eval_return~+1275.1 success=1.000 loss=0.000 cpu=32% net=5.77MB lat=0.6s
+2026-12-21 14:15:42,456 - INFO - [ROUND 101/150 | FIT ] clients=20/20 eval_return~+845.5 success=0.000 loss=29.196 cpu=52% net=12.42MB lat=21.1s
+2026-12-21 14:15:42,935 - INFO - [ROUND 101/150 | EVAL] clients=20/20 eval_return~+1035.9 success=1.000 loss=0.000 cpu=32% net=5.75MB lat=0.5s
+2026-12-21 14:16:04,308 - INFO - [ROUND 102/150 | FIT ] clients=20/20 eval_return~+788.0 success=0.000 loss=29.235 cpu=52% net=11.74MB lat=21.4s
+2026-12-21 14:16:04,829 - INFO - [ROUND 102/150 | EVAL] clients=20/20 eval_return~+1153.5 success=1.000 loss=0.000 cpu=32% net=5.76MB lat=0.5s
+2026-12-21 14:16:25,998 - INFO - [ROUND 103/150 | FIT ] clients=20/20 eval_return~+705.1 success=0.000 loss=29.607 cpu=52% net=13.49MB lat=21.2s
+2026-12-21 14:16:26,478 - INFO - [ROUND 103/150 | EVAL] clients=20/20 eval_return~+1022.5 success=1.000 loss=0.000 cpu=32% net=5.77MB lat=0.5s
+2026-12-21 14:16:45,853 - INFO - [ROUND 104/150 | FIT ] clients=20/20 eval_return~+814.1 success=0.000 loss=28.863 cpu=51% net=12.96MB lat=19.4s
+2026-12-21 14:16:46,326 - INFO - [ROUND 104/150 | EVAL] clients=20/20 eval_return~+1012.2 success=1.000 loss=0.000 cpu=32% net=5.77MB lat=0.5s
+2026-12-21 14:17:05,729 - INFO - [ROUND 105/150 | FIT ] clients=20/20 eval_return~+778.7 success=0.000 loss=29.284 cpu=52% net=11.71MB lat=19.4s
+2026-12-21 14:17:06,178 - INFO - [ROUND 105/150 | EVAL] clients=20/20 eval_return~+962.7 success=1.000 loss=0.000 cpu=32% net=5.76MB lat=0.4s
+2026-12-21 14:17:26,542 - INFO - [ROUND 106/150 | FIT ] clients=20/20 eval_return~+764.6 success=0.000 loss=29.441 cpu=52% net=13.51MB lat=20.4s
+2026-12-21 14:17:26,978 - INFO - [ROUND 106/150 | EVAL] clients=20/20 eval_return~+916.3 success=1.000 loss=0.000 cpu=32% net=5.75MB lat=0.4s
+2026-12-21 14:17:48,258 - INFO - [ROUND 107/150 | FIT ] clients=20/20 eval_return~+839.4 success=0.000 loss=30.408 cpu=52% net=12.43MB lat=21.3s
+2026-12-21 14:17:48,673 - INFO - [ROUND 107/150 | EVAL] clients=20/20 eval_return~+877.0 success=1.000 loss=0.000 cpu=32% net=5.77MB lat=0.4s
+2026-12-21 14:18:09,839 - INFO - [ROUND 108/150 | FIT ] clients=20/20 eval_return~+991.1 success=0.000 loss=30.403 cpu=52% net=12.42MB lat=21.2s
+2026-12-21 14:18:10,280 - INFO - [ROUND 108/150 | EVAL] clients=20/20 eval_return~+899.4 success=1.000 loss=0.000 cpu=32% net=5.75MB lat=0.4s
+2026-12-21 14:18:31,451 - INFO - [ROUND 109/150 | FIT ] clients=20/20 eval_return~+889.0 success=0.000 loss=30.841 cpu=52% net=12.86MB lat=21.2s
+2026-12-21 14:18:31,922 - INFO - [ROUND 109/150 | EVAL] clients=20/20 eval_return~+1002.9 success=1.000 loss=0.000 cpu=32% net=5.77MB lat=0.5s
+2026-12-21 14:18:53,531 - INFO - [ROUND 110/150 | FIT ] clients=20/20 eval_return~+895.7 success=0.000 loss=31.330 cpu=52% net=12.41MB lat=21.6s
+2026-12-21 14:18:54,017 - INFO - [ROUND 110/150 | EVAL] clients=20/20 eval_return~+1044.9 success=1.000 loss=0.000 cpu=32% net=5.76MB lat=0.5s
+2026-12-21 14:19:15,365 - INFO - [ROUND 111/150 | FIT ] clients=20/20 eval_return~+1022.5 success=0.000 loss=31.027 cpu=52% net=13.79MB lat=21.3s
+2026-12-21 14:19:15,849 - INFO - [ROUND 111/150 | EVAL] clients=20/20 eval_return~+1055.7 success=1.000 loss=0.000 cpu=32% net=5.76MB lat=0.5s
+2026-12-21 14:19:37,373 - INFO - [ROUND 112/150 | FIT ] clients=20/20 eval_return~+1034.1 success=0.000 loss=31.277 cpu=52% net=11.72MB lat=21.5s
+2026-12-21 14:19:37,895 - INFO - [ROUND 112/150 | EVAL] clients=20/20 eval_return~+1103.6 success=1.000 loss=0.000 cpu=32% net=5.77MB lat=0.5s
+2026-12-21 14:19:59,091 - INFO - [ROUND 113/150 | FIT ] clients=20/20 eval_return~+875.5 success=0.000 loss=32.369 cpu=52% net=12.41MB lat=21.2s
+2026-12-21 14:19:59,734 - INFO - [ROUND 113/150 | EVAL] clients=20/20 eval_return~+1384.6 success=1.000 loss=0.000 cpu=32% net=5.77MB lat=0.6s
+2026-12-21 14:20:20,712 - INFO - [ROUND 114/150 | FIT ] clients=20/20 eval_return~+910.8 success=0.000 loss=32.593 cpu=52% net=14.14MB lat=21.0s
+2026-12-21 14:20:21,357 - INFO - [ROUND 114/150 | EVAL] clients=20/20 eval_return~+1518.3 success=1.000 loss=0.000 cpu=32% net=5.77MB lat=0.6s
+2026-12-21 14:20:42,712 - INFO - [ROUND 115/150 | FIT ] clients=20/20 eval_return~+983.0 success=0.000 loss=32.642 cpu=52% net=12.41MB lat=21.4s
+2026-12-21 14:20:43,532 - INFO - [ROUND 115/150 | EVAL] clients=20/20 eval_return~+1831.9 success=1.000 loss=0.000 cpu=32% net=5.77MB lat=0.8s
+2026-12-21 14:21:05,146 - INFO - [ROUND 116/150 | FIT ] clients=20/20 eval_return~+950.7 success=0.000 loss=32.001 cpu=52% net=11.74MB lat=21.6s
+2026-12-21 14:21:06,355 - INFO - [ROUND 116/150 | EVAL] clients=20/20 eval_return~+2575.2 success=1.000 loss=0.000 cpu=33% net=5.77MB lat=1.2s
+2026-12-21 14:21:27,921 - INFO - [ROUND 117/150 | FIT ] clients=20/20 eval_return~+1300.4 success=0.000 loss=31.170 cpu=51% net=13.62MB lat=21.6s
+2026-12-21 14:21:28,783 - INFO - [ROUND 117/150 | EVAL] clients=20/20 eval_return~+1904.6 success=1.000 loss=0.000 cpu=32% net=5.77MB lat=0.9s
+2026-12-21 14:21:50,174 - INFO - [ROUND 118/150 | FIT ] clients=20/20 eval_return~+875.1 success=0.000 loss=31.539 cpu=52% net=12.43MB lat=21.4s
+2026-12-21 14:21:50,948 - INFO - [ROUND 118/150 | EVAL] clients=20/20 eval_return~+1667.8 success=1.000 loss=0.000 cpu=32% net=5.75MB lat=0.8s
+2026-12-21 14:22:12,389 - INFO - [ROUND 119/150 | FIT ] clients=20/20 eval_return~+955.1 success=0.000 loss=30.941 cpu=52% net=13.66MB lat=21.4s
+2026-12-21 14:22:13,096 - INFO - [ROUND 119/150 | EVAL] clients=20/20 eval_return~+1549.7 success=1.000 loss=0.000 cpu=32% net=5.76MB lat=0.7s
+2026-12-21 14:22:14,203 - WARNING - dropping ghost client ipv4:172.16.32.15:49944 (robot_000 killed 1.1s after its last result)
+2026-12-21 14:22:34,779 - INFO - round 120 fit: 16 results, 4 failures
+2026-12-21 14:22:34,791 - INFO - [ROUND 120/150 | FIT ] clients=16/20 eval_return~+1040.2 success=0.000 loss=29.080 cpu=58% net=10.83MB lat=21.7s
+2026-12-21 14:22:52,823 - INFO - [ROUND 120/150 | EVAL] clients=20/20 eval_return~+1532.0 success=1.000 loss=0.000 cpu=40% net=6.76MB lat=18.0s
+2026-12-21 14:23:14,176 - INFO - round 121 fit: 16 results, 4 failures
+2026-12-21 14:23:14,186 - INFO - [ROUND 121/150 | FIT ] clients=16/20 eval_return~+1067.9 success=0.000 loss=33.049 cpu=53% net=12.80MB lat=21.4s
+2026-12-21 14:23:15,450 - INFO - [ROUND 121/150 | EVAL] clients=20/20 eval_return~+2536.9 success=1.000 loss=0.000 cpu=35% net=5.78MB lat=1.3s
+2026-12-21 14:23:34,201 - INFO - round 122 fit: 16 results, 4 failures
+2026-12-21 14:23:34,213 - INFO - [ROUND 122/150 | FIT ] clients=16/20 eval_return~+1236.7 success=0.000 loss=31.918 cpu=47% net=11.35MB lat=18.8s
+2026-12-21 14:23:35,070 - INFO - [ROUND 122/150 | EVAL] clients=20/20 eval_return~+1762.6 success=1.000 loss=0.000 cpu=31% net=5.78MB lat=0.9s
+2026-12-21 14:23:55,007 - INFO - round 123 fit: 16 results, 4 failures
+2026-12-21 14:23:55,017 - INFO - [ROUND 123/150 | FIT ] clients=16/20 eval_return~+1405.1 success=0.000 loss=30.795 cpu=49% net=11.63MB lat=19.9s
+2026-12-21 14:23:57,004 - INFO - [ROUND 123/150 | EVAL] clients=20/20 eval_return~+2547.0 success=1.000 loss=0.000 cpu=42% net=5.79MB lat=2.0s
+2026-12-21 14:24:00,491 - WARNING - dropping ghost client ipv4:172.16.32.17:49930 (robot_014 killed 3.5s after its last result)
+2026-12-21 14:24:20,540 - INFO - round 124 fit: 16 results, 4 failures
+2026-12-21 14:24:20,550 - INFO - [ROUND 124/150 | FIT ] clients=16/20 eval_return~+1047.1 success=0.000 loss=30.397 cpu=58% net=13.07MB lat=23.5s
+2026-12-21 14:24:21,806 - INFO - [ROUND 124/150 | EVAL] clients=20/20 eval_return~+1411.6 success=1.000 loss=0.000 cpu=41% net=5.77MB lat=1.3s
+2026-12-21 14:24:41,947 - INFO - [ROUND 125/150 | FIT ] clients=20/20 eval_return~+1043.9 success=0.000 loss=30.713 cpu=62% net=12.41MB lat=20.1s
+2026-12-21 14:24:43,262 - INFO - [ROUND 125/150 | EVAL] clients=20/20 eval_return~+1439.9 success=1.000 loss=0.000 cpu=51% net=5.77MB lat=1.3s
+2026-12-21 14:25:06,560 - INFO - [ROUND 126/150 | FIT ] clients=20/20 eval_return~+1135.2 success=0.000 loss=29.374 cpu=62% net=11.77MB lat=23.3s
+2026-12-21 14:25:08,169 - INFO - [ROUND 126/150 | EVAL] clients=20/20 eval_return~+1713.3 success=1.000 loss=0.000 cpu=50% net=5.78MB lat=1.6s
+2026-12-21 14:25:34,080 - INFO - [ROUND 127/150 | FIT ] clients=20/20 eval_return~+1201.9 success=0.000 loss=29.004 cpu=62% net=13.80MB lat=25.9s
+2026-12-21 14:25:35,978 - INFO - [ROUND 127/150 | EVAL] clients=20/20 eval_return~+1562.1 success=1.000 loss=0.000 cpu=49% net=5.77MB lat=1.9s
+2026-12-21 14:25:59,590 - INFO - [ROUND 128/150 | FIT ] clients=20/20 eval_return~+1000.9 success=0.000 loss=29.791 cpu=62% net=12.57MB lat=23.6s
+2026-12-21 14:26:01,366 - INFO - [ROUND 128/150 | EVAL] clients=20/20 eval_return~+1619.9 success=1.000 loss=0.000 cpu=50% net=5.78MB lat=1.8s
+2026-12-21 14:26:28,225 - INFO - [ROUND 129/150 | FIT ] clients=20/20 eval_return~+1116.2 success=0.000 loss=30.330 cpu=62% net=13.84MB lat=26.9s
+2026-12-21 14:26:29,449 - INFO - [ROUND 129/150 | EVAL] clients=20/20 eval_return~+1791.8 success=1.000 loss=0.000 cpu=49% net=5.76MB lat=1.2s
+2026-12-21 14:26:52,179 - INFO - [ROUND 130/150 | FIT ] clients=20/20 eval_return~+971.3 success=0.000 loss=29.938 cpu=63% net=12.44MB lat=22.7s
+2026-12-21 14:26:54,267 - INFO - [ROUND 130/150 | EVAL] clients=20/20 eval_return~+2048.2 success=1.000 loss=0.000 cpu=50% net=5.78MB lat=2.1s
+2026-12-21 14:27:21,834 - INFO - [ROUND 131/150 | FIT ] clients=20/20 eval_return~+1175.5 success=0.000 loss=30.058 cpu=62% net=13.86MB lat=27.6s
+2026-12-21 14:27:23,619 - INFO - [ROUND 131/150 | EVAL] clients=20/20 eval_return~+1792.8 success=1.000 loss=0.000 cpu=49% net=5.78MB lat=1.8s
+2026-12-21 14:27:47,377 - INFO - [ROUND 132/150 | FIT ] clients=20/20 eval_return~+1084.0 success=0.000 loss=29.514 cpu=62% net=12.46MB lat=23.8s
+2026-12-21 14:27:49,144 - INFO - [ROUND 132/150 | EVAL] clients=20/20 eval_return~+1717.5 success=1.000 loss=0.000 cpu=49% net=5.77MB lat=1.8s
+2026-12-21 14:28:16,900 - INFO - [ROUND 133/150 | FIT ] clients=20/20 eval_return~+945.9 success=0.000 loss=30.189 cpu=62% net=13.89MB lat=27.8s
+2026-12-21 14:28:18,405 - INFO - [ROUND 133/150 | EVAL] clients=20/20 eval_return~+1710.4 success=1.000 loss=0.000 cpu=49% net=5.78MB lat=1.5s
+2026-12-21 14:28:43,272 - INFO - [ROUND 134/150 | FIT ] clients=20/20 eval_return~+1110.5 success=0.000 loss=30.243 cpu=62% net=12.47MB lat=24.9s
+2026-12-21 14:28:44,927 - INFO - [ROUND 134/150 | EVAL] clients=20/20 eval_return~+1783.3 success=1.000 loss=0.000 cpu=50% net=5.76MB lat=1.7s
+2026-12-21 14:29:10,533 - INFO - [ROUND 135/150 | FIT ] clients=20/20 eval_return~+1001.8 success=0.000 loss=30.194 cpu=62% net=12.48MB lat=25.6s
+2026-12-21 14:29:12,140 - INFO - [ROUND 135/150 | EVAL] clients=20/20 eval_return~+1824.2 success=1.000 loss=0.000 cpu=49% net=7.17MB lat=1.6s
+2026-12-21 14:29:34,986 - INFO - [ROUND 136/150 | FIT ] clients=20/20 eval_return~+930.7 success=0.000 loss=31.402 cpu=62% net=11.98MB lat=22.8s
+2026-12-21 14:29:36,706 - INFO - [ROUND 136/150 | EVAL] clients=20/20 eval_return~+1721.4 success=1.000 loss=0.000 cpu=50% net=5.78MB lat=1.7s
+2026-12-21 14:29:59,904 - INFO - [ROUND 137/150 | FIT ] clients=20/20 eval_return~+1413.0 success=0.000 loss=32.068 cpu=62% net=12.51MB lat=23.2s
+2026-12-21 14:30:01,460 - INFO - [ROUND 137/150 | EVAL] clients=20/20 eval_return~+1845.2 success=1.000 loss=0.000 cpu=51% net=5.76MB lat=1.6s
+2026-12-21 14:30:25,406 - INFO - [ROUND 138/150 | FIT ] clients=20/20 eval_return~+1321.8 success=0.000 loss=30.894 cpu=62% net=13.88MB lat=23.9s
+2026-12-21 14:30:26,657 - INFO - [ROUND 138/150 | EVAL] clients=20/20 eval_return~+1565.7 success=1.000 loss=0.000 cpu=50% net=5.78MB lat=1.2s
+2026-12-21 14:30:53,629 - INFO - [ROUND 139/150 | FIT ] clients=20/20 eval_return~+1339.0 success=0.000 loss=31.948 cpu=62% net=12.52MB lat=27.0s
+2026-12-21 14:30:54,950 - INFO - [ROUND 139/150 | EVAL] clients=20/20 eval_return~+1304.0 success=1.000 loss=0.000 cpu=49% net=5.77MB lat=1.3s
+2026-12-21 14:31:18,782 - INFO - round 140 fit: 16 results, 4 failures
+2026-12-21 14:31:18,792 - INFO - [ROUND 140/150 | FIT ] clients=16/20 eval_return~+1282.9 success=0.000 loss=29.666 cpu=64% net=12.99MB lat=23.8s
+2026-12-21 14:31:30,078 - INFO - [ROUND 140/150 | EVAL] clients=20/20 eval_return~+1251.2 success=1.000 loss=0.000 cpu=44% net=5.96MB lat=11.3s
+2026-12-21 14:31:51,277 - INFO - round 141 fit: 16 results, 4 failures
+2026-12-21 14:31:51,286 - INFO - [ROUND 141/150 | FIT ] clients=16/20 eval_return~+1073.2 success=0.000 loss=31.442 cpu=59% net=11.52MB lat=21.2s
+2026-12-21 14:32:15,570 - INFO - [ROUND 141/150 | EVAL] clients=20/20 eval_return~+1908.2 success=1.000 loss=0.000 cpu=45% net=8.28MB lat=24.3s
+2026-12-21 14:32:36,778 - INFO - round 142 fit: 16 results, 4 failures
+2026-12-21 14:32:36,788 - INFO - [ROUND 142/150 | FIT ] clients=16/20 eval_return~+898.5 success=0.000 loss=29.238 cpu=60% net=10.87MB lat=21.2s
+2026-12-21 14:32:38,094 - INFO - [ROUND 142/150 | EVAL] clients=20/20 eval_return~+1254.9 success=1.000 loss=0.000 cpu=42% net=5.78MB lat=1.3s
+2026-12-21 14:32:38,849 - WARNING - dropping ghost client ipv4:172.16.32.14:56458 (robot_018 killed 0.7s after its last result)
+2026-12-21 14:32:57,748 - INFO - round 143 fit: 16 results, 4 failures
+2026-12-21 14:32:57,758 - INFO - [ROUND 143/150 | FIT ] clients=16/20 eval_return~+701.7 success=0.000 loss=23.707 cpu=53% net=11.54MB lat=19.7s
+2026-12-21 14:32:58,744 - INFO - [ROUND 143/150 | EVAL] clients=20/20 eval_return~+1507.9 success=1.000 loss=0.000 cpu=39% net=5.77MB lat=1.0s
+2026-12-21 14:33:18,492 - INFO - round 144 fit: 16 results, 4 failures
+2026-12-21 14:33:18,501 - INFO - [ROUND 144/150 | FIT ] clients=16/20 eval_return~+672.8 success=0.000 loss=18.824 cpu=41% net=12.98MB lat=19.8s
+2026-12-21 14:33:19,126 - INFO - [ROUND 144/150 | EVAL] clients=20/20 eval_return~+1403.0 success=1.000 loss=0.000 cpu=30% net=5.78MB lat=0.6s
+2026-12-21 14:33:40,120 - INFO - [ROUND 145/150 | FIT ] clients=20/20 eval_return~+995.1 success=0.000 loss=20.292 cpu=46% net=12.47MB lat=21.0s
+2026-12-21 14:33:40,585 - INFO - [ROUND 145/150 | EVAL] clients=20/20 eval_return~+1007.4 success=1.000 loss=0.000 cpu=27% net=5.76MB lat=0.5s
+2026-12-21 14:34:02,267 - INFO - [ROUND 146/150 | FIT ] clients=20/20 eval_return~+876.0 success=0.000 loss=22.215 cpu=46% net=11.77MB lat=21.7s
+2026-12-21 14:34:02,686 - INFO - [ROUND 146/150 | EVAL] clients=20/20 eval_return~+917.8 success=1.000 loss=0.000 cpu=27% net=5.76MB lat=0.4s
+2026-12-21 14:34:24,070 - INFO - [ROUND 147/150 | FIT ] clients=20/20 eval_return~+712.6 success=0.000 loss=23.400 cpu=47% net=14.31MB lat=21.4s
+2026-12-21 14:34:24,550 - INFO - [ROUND 147/150 | EVAL] clients=20/20 eval_return~+1020.0 success=1.000 loss=0.000 cpu=27% net=5.77MB lat=0.5s
+2026-12-21 14:34:45,584 - INFO - [ROUND 148/150 | FIT ] clients=20/20 eval_return~+937.4 success=0.000 loss=24.570 cpu=46% net=12.97MB lat=21.0s
+2026-12-21 14:34:46,097 - INFO - [ROUND 148/150 | EVAL] clients=20/20 eval_return~+1086.3 success=1.000 loss=0.000 cpu=27% net=5.76MB lat=0.5s
+2026-12-21 14:35:07,992 - INFO - [ROUND 149/150 | FIT ] clients=20/20 eval_return~+779.9 success=0.000 loss=26.192 cpu=46% net=11.77MB lat=21.9s
+2026-12-21 14:35:08,595 - INFO - [ROUND 149/150 | EVAL] clients=20/20 eval_return~+1331.8 success=1.000 loss=0.000 cpu=27% net=5.77MB lat=0.6s
+2026-12-21 14:35:29,953 - INFO - [ROUND 150/150 | FIT ] clients=20/20 eval_return~+843.6 success=0.000 loss=26.663 cpu=46% net=13.99MB lat=21.4s
+2026-12-21 14:35:30,551 - INFO - [ROUND 150/150 | EVAL] clients=20/20 eval_return~+1330.4 success=1.000 loss=0.000 cpu=28% net=5.77MB lat=0.6s
+2026-12-21 14:35:30,560 - INFO - ghost clients dropped: 4
+2026-12-21 14:35:30,581 - INFO - fl_*.csv written to /cluster_app/task4/results/random/app_cold/seed0/169639.its-hpc02.its.csulb.edu/
+2026-12-21 14:35:30,628 - INFO - task_logs.csv persisted (3000 rows) to /cluster_app/task4/results/random/app_cold/seed0/169639.its-hpc02.its.csulb.edu/task_logs.csv
+2026-12-21 14:35:30,630 - INFO - Server shutdown complete

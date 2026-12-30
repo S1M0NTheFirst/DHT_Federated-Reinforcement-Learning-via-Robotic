@@ -1,0 +1,352 @@
+>>> Logs: /home/029822154/cluster/task4/logs/store_fail/169649.its-hpc02.its.csulb.edu
+>>> Tail in real time:
+       tail -F /home/029822154/cluster/task4/logs/store_fail/169649.its-hpc02.its.csulb.edu/server.log
+       tail -F /home/029822154/cluster/task4/logs/store_fail/169649.its-hpc02.its.csulb.edu/client_node1.log /home/029822154/cluster/task4/logs/store_fail/169649.its-hpc02.its.csulb.edu/client_node2.log
+       tail -F /home/029822154/cluster/task4/logs/store_fail/169649.its-hpc02.its.csulb.edu/robot_*.log
+  [preclean] n005: killed 0; mux sockets 0
+  [preclean]   clean
+  [preclean] n006: killed 0; mux sockets 0
+  [preclean]   clean
+  [preclean] n019: killed 0; mux sockets 0
+  [preclean]   clean
+  [preclean] n024: killed 0; mux sockets 0
+  [preclean]   clean
+  [preclean] n027: killed 0; mux sockets 0
+  [preclean]   clean
+>>> PBS_NODEFILE=/var/spool/torque/aux//169649.its-hpc02.its.csulb.edu
+>>> raw PBS_NODEFILE contents:
+    n005.cluster.pssclabs.com
+    n005.cluster.pssclabs.com
+    n005.cluster.pssclabs.com
+    n005.cluster.pssclabs.com
+    n005.cluster.pssclabs.com
+    n005.cluster.pssclabs.com
+    n005.cluster.pssclabs.com
+    n005.cluster.pssclabs.com
+    n006.cluster.pssclabs.com
+    n006.cluster.pssclabs.com
+    n006.cluster.pssclabs.com
+    n006.cluster.pssclabs.com
+    n006.cluster.pssclabs.com
+    n006.cluster.pssclabs.com
+    n006.cluster.pssclabs.com
+    n006.cluster.pssclabs.com
+    n019.cluster.pssclabs.com
+    n019.cluster.pssclabs.com
+    n019.cluster.pssclabs.com
+    n019.cluster.pssclabs.com
+    n019.cluster.pssclabs.com
+    n019.cluster.pssclabs.com
+    n019.cluster.pssclabs.com
+    n019.cluster.pssclabs.com
+    n024.cluster.pssclabs.com
+    n024.cluster.pssclabs.com
+    n024.cluster.pssclabs.com
+    n024.cluster.pssclabs.com
+    n024.cluster.pssclabs.com
+    n024.cluster.pssclabs.com
+    n024.cluster.pssclabs.com
+    n024.cluster.pssclabs.com
+    n027.cluster.pssclabs.com
+    n027.cluster.pssclabs.com
+    n027.cluster.pssclabs.com
+    n027.cluster.pssclabs.com
+    n027.cluster.pssclabs.com
+    n027.cluster.pssclabs.com
+    n027.cluster.pssclabs.com
+    n027.cluster.pssclabs.com
+>>> self hostname: n005.cluster.pssclabs.com (short: n005)
+Testing SSH on assigned nodes: n005.cluster.pssclabs.com n006.cluster.pssclabs.com n019.cluster.pssclabs.com n024.cluster.pssclabs.com n027.cluster.pssclabs.com
+  n005.cluster.pssclabs.com LOCAL (self) — included
+  n006.cluster.pssclabs.com ALIVE
+  n019.cluster.pssclabs.com probe attempt 1 failed: Connection closed by 172.16.32.19 port 22
+  n019.cluster.pssclabs.com ALIVE
+  n024.cluster.pssclabs.com ALIVE
+  n027.cluster.pssclabs.com ALIVE
+Server:    n005.cluster.pssclabs.com
+Client #1: n006.cluster.pssclabs.com
+Client #2: n019.cluster.pssclabs.com
+>>> store_fail: coordinator=n005.cluster.pssclabs.com workers=n006.cluster.pssclabs.com n019.cluster.pssclabs.com n024.cluster.pssclabs.com n027.cluster.pssclabs.com max_failed=3 records=20 bundle=8MB -> /home/029822154/cluster/task4/results/store_fail/169649.its-hpc02.its.csulb.edu
+>>> 26 failure sets
+  ssh mux n005: 4/4 masters answering
+  ssh mux n006: 4/4 masters answering
+  ssh mux n019: 4/4 masters answering
+  ssh mux n024: 4/4 masters answering
+  ssh mux n027: 4/4 masters answering
+>>> trial 1: failed = []
+health: [True, True, True]
+put: {'ok': 1, 'ms': 4.2773038148880005}
+get: {'ok': 1, 'ms': 2.784429118037224, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  dht_frl   found 20/20 recovered 20/20
+  store_rv  found 20/20 recovered 20/20
+  central   found 20/20 recovered 20/20
+>>> trial 2: failed = [n005.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 4.299372434616089}
+get: {'ok': 1, 'ms': 2.9430314898490906, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n005
+  dht_frl   found 20/20 recovered 20/20
+  store_rv  found 20/20 recovered 20/20
+  central   found 0/20 recovered 0/20
+>>> trial 3: failed = [n006.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 5.051692947745323}
+get: {'ok': 1, 'ms': 2.7546286582946777, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n006
+  dht_frl   found 19/20 recovered 19/20
+  store_rv  found 20/20 recovered 20/20
+  central   found 20/20 recovered 20/20
+>>> trial 4: failed = [n019.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 3.859955817461014}
+get: {'ok': 1, 'ms': 2.763882279396057, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n019
+  dht_frl   found 20/20 recovered 20/20
+  store_rv  found 20/20 recovered 20/20
+  central   found 20/20 recovered 20/20
+>>> trial 5: failed = [n024.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 3.725038841366768}
+get: {'ok': 1, 'ms': 3.0130092054605484, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n024
+  dht_frl   found 20/20 recovered 20/20
+  store_rv  found 20/20 recovered 20/20
+  central   found 20/20 recovered 20/20
+>>> trial 6: failed = [n027.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 3.933236002922058}
+get: {'ok': 1, 'ms': 2.804271876811981, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n027
+  dht_frl   found 20/20 recovered 20/20
+  store_rv  found 20/20 recovered 20/20
+  central   found 20/20 recovered 20/20
+>>> trial 7: failed = [n005.cluster.pssclabs.com n006.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 3.8412362337112427}
+get: {'ok': 1, 'ms': 2.7629751712083817, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n005
+  failed n006
+  dht_frl   found 18/20 recovered 18/20
+  store_rv  found 20/20 recovered 20/20
+  central   found 0/20 recovered 0/20
+>>> trial 8: failed = [n005.cluster.pssclabs.com n019.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 3.5887546837329865}
+get: {'ok': 1, 'ms': 2.8999168425798416, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n005
+  failed n019
+  dht_frl   found 20/20 recovered 20/20
+  store_rv  found 20/20 recovered 20/20
+  central   found 0/20 recovered 0/20
+>>> trial 9: failed = [n005.cluster.pssclabs.com n024.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 4.554759711027145}
+get: {'ok': 1, 'ms': 3.044215962290764, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n005
+  failed n024
+  dht_frl   found 19/20 recovered 19/20
+  store_rv  found 20/20 recovered 20/20
+  central   found 0/20 recovered 0/20
+>>> trial 10: failed = [n005.cluster.pssclabs.com n027.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 3.980042412877083}
+get: {'ok': 1, 'ms': 2.787496894598007, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n005
+  failed n027
+  dht_frl   found 20/20 recovered 20/20
+  store_rv  found 20/20 recovered 20/20
+  central   found 0/20 recovered 0/20
+>>> trial 11: failed = [n006.cluster.pssclabs.com n019.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 3.189975395798683}
+get: {'ok': 1, 'ms': 2.635415643453598, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n006
+  failed n019
+  dht_frl   found 16/20 recovered 13/20
+  store_rv  found 0/20 recovered 0/20
+  central   found 20/20 recovered 20/20
+>>> trial 12: failed = [n006.cluster.pssclabs.com n024.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 4.785092547535896}
+get: {'ok': 1, 'ms': 3.5704951733350754, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n006
+  failed n024
+  dht_frl   found 8/20 recovered 5/20
+  store_rv  found 0/20 recovered 0/20
+  central   found 20/20 recovered 20/20
+>>> trial 13: failed = [n006.cluster.pssclabs.com n027.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 3.7080813199281693}
+get: {'ok': 1, 'ms': 2.5604870170354843, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n006
+  failed n027
+  dht_frl   found 13/20 recovered 12/20
+  store_rv  found 20/20 recovered 19/20
+  central   found 20/20 recovered 20/20
+>>> trial 14: failed = [n019.cluster.pssclabs.com n024.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 3.585316240787506}
+get: {'ok': 1, 'ms': 3.330077975988388, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n019
+  failed n024
+  dht_frl   found 11/20 recovered 10/20
+  store_rv  found 0/20 recovered 0/20
+  central   found 20/20 recovered 20/20
+>>> trial 15: failed = [n019.cluster.pssclabs.com n027.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 4.093248397111893}
+get: {'ok': 1, 'ms': 2.9295552521944046, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n019
+  failed n027
+  dht_frl   found 17/20 recovered 15/20
+  store_rv  found 20/20 recovered 18/20
+  central   found 20/20 recovered 20/20
+>>> trial 16: failed = [n024.cluster.pssclabs.com n027.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 4.008803516626358}
+get: {'ok': 1, 'ms': 3.0446555465459824, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n024
+  failed n027
+  dht_frl   found 16/20 recovered 15/20
+  store_rv  found 20/20 recovered 17/20
+  central   found 20/20 recovered 20/20
+>>> trial 17: failed = [n005.cluster.pssclabs.com n006.cluster.pssclabs.com n019.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 3.304053097963333}
+get: {'ok': 1, 'ms': 2.5740936398506165, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n005
+  failed n006
+  failed n019
+  dht_frl   found 12/20 recovered 10/20
+  store_rv  found 0/20 recovered 0/20
+  central   found 0/20 recovered 0/20
+>>> trial 18: failed = [n005.cluster.pssclabs.com n006.cluster.pssclabs.com n024.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 4.637287929654121}
+get: {'ok': 1, 'ms': 2.8045065701007843, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n005
+  failed n006
+  failed n024
+  dht_frl   found 13/20 recovered 11/20
+  store_rv  found 0/20 recovered 0/20
+  central   found 0/20 recovered 0/20
+>>> trial 19: failed = [n005.cluster.pssclabs.com n006.cluster.pssclabs.com n027.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 4.68318909406662}
+get: {'ok': 1, 'ms': 2.928590402007103, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n005
+  failed n006
+  failed n027
+  dht_frl   found 18/20 recovered 17/20
+  store_rv  found 20/20 recovered 19/20
+  central   found 0/20 recovered 0/20
+>>> trial 20: failed = [n005.cluster.pssclabs.com n019.cluster.pssclabs.com n024.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 3.7917159497737885}
+get: {'ok': 1, 'ms': 3.025319427251816, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n005
+  failed n019
+  failed n024
+  dht_frl   found 17/20 recovered 12/20
+  store_rv  found 0/20 recovered 0/20
+  central   found 0/20 recovered 0/20
+>>> trial 21: failed = [n005.cluster.pssclabs.com n019.cluster.pssclabs.com n027.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 4.050187766551971}
+get: {'ok': 1, 'ms': 3.1333956867456436, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n005
+  failed n019
+  failed n027
+  dht_frl   found 15/20 recovered 13/20
+  store_rv  found 20/20 recovered 18/20
+  central   found 0/20 recovered 0/20
+>>> trial 22: failed = [n005.cluster.pssclabs.com n024.cluster.pssclabs.com n027.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 3.59533354640007}
+get: {'ok': 1, 'ms': 2.8359312564134598, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n005
+  failed n024
+  failed n027
+  dht_frl   found 19/20 recovered 15/20
+  store_rv  found 20/20 recovered 15/20
+  central   found 0/20 recovered 0/20
+>>> trial 23: failed = [n006.cluster.pssclabs.com n019.cluster.pssclabs.com n024.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 4.111813381314278}
+get: {'ok': 1, 'ms': 3.0430033802986145, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n006
+  failed n019
+  failed n024
+  dht_frl   found 6/20 recovered 3/20
+  store_rv  found 0/20 recovered 0/20
+  central   found 20/20 recovered 20/20
+>>> trial 24: failed = [n006.cluster.pssclabs.com n019.cluster.pssclabs.com n027.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 3.9819031953811646}
+get: {'ok': 1, 'ms': 2.28876993060112, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n006
+  failed n019
+  failed n027
+  dht_frl   found 11/20 recovered 5/20
+  store_rv  found 0/20 recovered 0/20
+  central   found 20/20 recovered 20/20
+>>> trial 25: failed = [n006.cluster.pssclabs.com n024.cluster.pssclabs.com n027.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 3.4955423325300217}
+get: {'ok': 1, 'ms': 2.6694703847169876, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n006
+  failed n024
+  failed n027
+  dht_frl   found 8/20 recovered 2/20
+  store_rv  found 0/20 recovered 0/20
+  central   found 20/20 recovered 20/20
+>>> trial 26: failed = [n019.cluster.pssclabs.com n024.cluster.pssclabs.com n027.cluster.pssclabs.com]
+health: [True, True, True]
+put: {'ok': 1, 'ms': 3.4139398485422134}
+get: {'ok': 1, 'ms': 1.9508395344018936, 'value': '{"x": 1}'}
+published 20 records; dht ok 20, etcd ok 20
+  failed n019
+  failed n024
+  failed n027
+  dht_frl   found 16/20 recovered 5/20
+  store_rv  found 0/20 recovered 0/20
+  central   found 20/20 recovered 20/20
+>>> store_fail done: /home/029822154/cluster/task4/results/store_fail/169649.its-hpc02.its.csulb.edu/storefail.csv
+>>> Cleanup: tearing down all SSH children + remote processes
+>>> Post-cleanup verification:
+  n005.cluster.pssclabs.com: clean
+  n006.cluster.pssclabs.com: STILL RUNNING:
+3416237 bash -c pgrep -u $(id -u) -af 'apptainer|worker_|redis-server|squashfuse|fuse-overlayfs' 2>/dev/null | head -5
+  n019.cluster.pssclabs.com: STILL RUNNING:
+2799114 bash -c pgrep -u $(id -u) -af 'apptainer|worker_|redis-server|squashfuse|fuse-overlayfs' 2>/dev/null | head -5
+  n024.cluster.pssclabs.com: STILL RUNNING:
+1604094 bash -c pgrep -u $(id -u) -af 'apptainer|worker_|redis-server|squashfuse|fuse-overlayfs' 2>/dev/null | head -5
+  n027.cluster.pssclabs.com: STILL RUNNING:
+474252 bash -c pgrep -u $(id -u) -af 'apptainer|worker_|redis-server|squashfuse|fuse-overlayfs' 2>/dev/null | head -5
+>>> Cleanup complete
+>>> Bash wrapper exiting.

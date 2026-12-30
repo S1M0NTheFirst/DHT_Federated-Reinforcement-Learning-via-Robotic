@@ -21,7 +21,7 @@ while read -r n st np nj; do
   ( out=$(timeout 45 ssh $SSHO $n$D 'l=$(cut -d" " -f1 /proc/loadavg); c=$(nproc); s=OK
           { source $HOME/miniconda3/bin/activate base && python3 -c "import kademlia, redis" \
             && command -v apptainer && command -v rsync; } >/dev/null 2>&1 || s=MISSING
-          m=$(pgrep -u $USER -f "[r]edis-server|[a]pptainer|[e]xp1_|[d]ht_ring|[f]lower_server" | wc -l)
+          m=$(pgrep -u $(id -u) -f "[r]edis-server|[a]pptainer|[e]xp1_|[d]ht_ring|[f]lower_server" | wc -l)
           echo "$l $c $s $m"' 2>/dev/null) || out="SSHFAIL"
     echo "$n $out" > $T/p_$n ) &
 done < $T/nodes

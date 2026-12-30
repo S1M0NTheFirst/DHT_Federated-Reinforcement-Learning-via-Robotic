@@ -1,0 +1,47 @@
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Process and container migration.}
+CRIU~\cite{criu} is the standard Linux primitive for process checkpoint-restore and underpins container migration in Docker~\cite{merkel2014docker} and Podman; Voyager~\cite{nadgowda2017voyager} extends it to complete container state, and DMTCP~\cite{ansel2009dmtcp} provides the same capability in user space. Pre-copy~\cite{clark2005livemigration} copies memory iteratively while the process runs, and post-copy~\cite{hines2009postcopy} (CRIU's \emph{lazy} migration) resumes the destination first and faults pages in from the source. Both have been evaluated for containers on edge and fog nodes~\cite{puliafito2019fog}. GPU-aware systems extend checkpointing to accelerator state: PhoenixOS~\cite{wei2025phoenixos} performs concurrent OS-level GPU checkpoint-restore, and CRIUgpu~\cite{stoyanov2025criugpu} couples NVIDIA's \texttt{cuda-checkpoint} with CRIU. {\color{blue}All of these move the process image, whose size follows the working set rather than the learning state, and all need the source until the transfer completes. DHT-FRL publishes the state to replicas before the handoff, so the destination never needs the source.}
+
+\textbf{Application-level checkpointing and state migration.}
+{\color{blue}Checkpointing at the application level is a classic idea.} HPC schemes~\cite{plank1994libckpt,moody2010scr}
+and stream-processing engines via Chandy--Lamport
+snapshots~\cite{chandy1985snapshots,carbone2017flink} save compact
+logical state instead of the full image, and Megaphone~\cite{hoffmann2019megaphone}
+migrates such state between workers of a running dataflow. For ML
+training, CheckFreq~\cite{mohan2021checkfreq} pipelines frequent
+model snapshots, Check-N-Run~\cite{eisenman2022checknrun} shrinks them
+via differential checkpointing against the model's own previous
+snapshot, and Gemini~\cite{wang2023gemini} places in-memory
+checkpoints across host memory for fast recovery. These systems difference a checkpoint against the application's \emph{own} history. DHT-FRL differences it against what a \emph{federation} of other processes already replicates.
+
+\textbf{Federated, swarm, and decentralized learning.}
+FL systems such as Flower~\cite{beutel2020flower},
+FedML~\cite{he2020fedml}, and PySyft~\cite{ryffel2018pysyft} provide
+aggregation infrastructure for FedAvg-style
+training~\cite{mcmahan2017fedavg,konecny2016federated}, with
+communication- and heterogeneity-aware optimizers~\cite{li2020fedprox}
+and a broad open-problems agenda~\cite{kairouz2021advances}. Production FL tolerates client failure by selecting more clients than needed and discarding those that drop out of a round~\cite{bonawitz2019flscale}. Building on
+deep RL~\cite{mnih2015dqn,lillicrap2016ddpg,haarnoja2018sac,schulman2017proximal}
+and its offline variants~\cite{levine2020offline,fu2020d4rl}, FRL
+research~\cite{qi2021frlsurvey,jin2022fedrl,jing2025fmarl,orr2023marlsurvey,liu2019lfrl}
+designs aggregation algorithms robust to non-stationary, non-IID
+experience. Other collaborative-learning designs remove the central server. Swarm Learning~\cite{warnat2021swarm} merges models among peers coordinated by a blockchain, decentralized SGD~\cite{lian2017decentralized} averages with neighbors, and collaborative training systems~\cite{ryabinin2021moshpit,diskin2021dedloc} use DHT overlays to find peers and exchange averaging state{\color{blue}, and MAR-FL~\cite{mulitze2025marfl} uses a Kademlia DHT to form averaging groups}. {\color{blue}All of these treat a participant as a logical endpoint that takes part or is dropped. When it moves hosts, its local state (optimizer moments, critics, replay experience) is not preserved.} These systems replicate the \emph{model}, which is exactly the property DHT-FRL exploits, but none migrates the state they do not replicate. {\color{blue}DHT-FRL gives the DHT this second role: it leads a destination to the private state of one learner after the learner's host has failed.}
+
+\textbf{Decentralized fleet orchestration.}
+%n the training layer, Hivemind-style systems~\cite{ryabinin2021moshpit,diskin2021dedloc}, such like gossip-based decentralized SGD~\cite{lian2017decentralized}, do use distributed-hash-table overlays (Kademlia~\cite{maymounkov2002kademlia}, Chord~\cite{stoica2001chord}) as content-addressable stores for model artifacts~\cite{ipfs} and weight exchange, but that DHT coordinates \emph{training} among a largely fixed peer set by carrying gradients, not fleet membership or robot migration.
+{\color{blue}Production fleet platforms}
+(ROS~\cite{quigley2009ros} and ROS~2~\cite{macenski2022ros2}
+multi-master, Kubernetes-based robot operators) treat
+migration as a schedule-and-restart problem and delegate state
+preservation back to CRIU or a bespoke application-level save path.
+
+%\textbf{Summary of the gap.}
+
+%Across all three areas, a common assumption ties an agent's \emph{state} to its \emph{process}.
+%Checkpointing tools are \emph{state-agnostic}: the image captures full process and GPU memory, so payload size scales with the agent's multi-gigabyte working set; \texttt{cuda-checkpoint} further couples the snapshot to a specific GPU model, failing on consumer hardware or across mismatched devices.
+%FL/FRL frameworks treat clients as logical endpoints: when a client moves hosts, it is dropped and replaced, and no mechanism carries local policy progress to the new host.
+%Fleet orchestrators inherit both problems by delegating state preservation to the same heavyweight snapshots.
+%We break this assumption: the learning state that must survive a migration is small, application-defined, and in a complicated federated setting, so it travels through the federation's own overlay rather than inside a process snapshot, eliminating both the payload cost and the hardware coupling.
+

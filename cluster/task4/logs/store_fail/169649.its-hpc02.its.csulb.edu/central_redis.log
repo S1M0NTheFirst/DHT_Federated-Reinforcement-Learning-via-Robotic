@@ -1,0 +1,15 @@
+2769383:C 21 Dec 2026 16:07:18.725 # WARNING Memory overcommit must be enabled! Without it, a background save or replication may fail under low memory condition. Being disabled, it can also cause failures without low memory condition, see https://github.com/jemalloc/jemalloc/issues/1328. To fix this issue add 'vm.overcommit_memory = 1' to /etc/sysctl.conf and then reboot or run the command 'sysctl vm.overcommit_memory=1' for this to take effect.
+2769383:C 21 Dec 2026 16:07:18.725 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+2769383:C 21 Dec 2026 16:07:18.725 * Redis version=8.6.2, bits=64, commit=f312bec6, modified=0, pid=2769383, just started
+2769383:C 21 Dec 2026 16:07:18.725 * Configuration loaded
+2769383:M 21 Dec 2026 16:07:18.725 * monotonic clock: POSIX clock_gettime
+2769383:M 21 Dec 2026 16:07:18.726 * Running mode=standalone, port=7290.
+2769383:M 21 Dec 2026 16:07:18.726 * Server initialized
+2769383:M 21 Dec 2026 16:07:18.728 * Loading RDB produced by version 8.6.2
+2769383:M 21 Dec 2026 16:07:18.728 * RDB age 34 seconds
+2769383:M 21 Dec 2026 16:07:18.728 * RDB memory usage when created 1.50 Mb
+2769383:M 21 Dec 2026 16:07:18.732 * Done loading RDB, keys loaded: 82, keys expired: 0.
+2769383:M 21 Dec 2026 16:07:18.732 * DB loaded from disk: 0.006 seconds
+2769383:M 21 Dec 2026 16:07:18.732 * Ready to accept connections tcp
+2769383:M 21 Dec 2026 16:07:18.732 # WARNING: Redis does not require authentication and is not protected by network restrictions. Redis will accept connections from any IP address on any network interface.
+2769383:signal-handler (1797898146) Received SIGTERM scheduling shutdown...

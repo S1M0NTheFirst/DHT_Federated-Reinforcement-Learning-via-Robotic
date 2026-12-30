@@ -1,0 +1,64 @@
+2026-12-21 21:35:14,026 - [robot_018] task4 worker start tag=t4_random_app_warm_s1 epoch=0 pid=856563 relaunch_info=None
+INFO flwr 2026-12-21 21:35:14,037 | grpc.py:49 | Opened insecure gRPC connection (no certificates were passed)
+2026-12-21 21:35:14,037 - Opened insecure gRPC connection (no certificates were passed)
+DEBUG flwr 2026-12-21 21:35:14,038 | connection.py:42 | ChannelConnectivity.IDLE
+2026-12-21 21:35:14,038 - ChannelConnectivity.IDLE
+DEBUG flwr 2026-12-21 21:35:14,038 | connection.py:42 | ChannelConnectivity.CONNECTING
+2026-12-21 21:35:14,038 - ChannelConnectivity.CONNECTING
+DEBUG flwr 2026-12-21 21:35:14,040 | connection.py:42 | ChannelConnectivity.READY
+2026-12-21 21:35:14,040 - ChannelConnectivity.READY
+2026-12-21 21:43:53,876 - [robot_018] migration requested at fl_round=33 (bundle=6.26MB) - source waits to be killed
+2026-12-21 21:44:01,388 - [robot_018] task4 worker start tag=t4_random_app_warm_s1 epoch=1 pid=3825993 relaunch_info={'policy_action_mse': 0.0, 'policy_weight_l2': -1, 'policy_load_ms': 14.17, 'replay_entries_post': 32000, 'train_step_post': 31001, 'restored': 1, 'restore_error': '', 'epoch': 1}
+INFO flwr 2026-12-21 21:44:01,398 | grpc.py:49 | Opened insecure gRPC connection (no certificates were passed)
+2026-12-21 21:44:01,398 - Opened insecure gRPC connection (no certificates were passed)
+DEBUG flwr 2026-12-21 21:44:01,399 | connection.py:42 | ChannelConnectivity.IDLE
+2026-12-21 21:44:01,399 - ChannelConnectivity.IDLE
+DEBUG flwr 2026-12-21 21:44:01,399 | connection.py:42 | ChannelConnectivity.CONNECTING
+2026-12-21 21:44:01,399 - ChannelConnectivity.CONNECTING
+DEBUG flwr 2026-12-21 21:44:01,402 | connection.py:42 | ChannelConnectivity.READY
+2026-12-21 21:44:01,402 - ChannelConnectivity.READY
+2026-12-21 21:51:44,907 - [robot_018] migration requested at fl_round=63 (bundle=9.25MB) - source waits to be killed
+2026-12-21 21:51:52,692 - [robot_018] task4 worker start tag=t4_random_app_warm_s1 epoch=2 pid=665258 relaunch_info={'policy_action_mse': 0.0, 'policy_weight_l2': -1, 'policy_load_ms': 17.68, 'replay_entries_post': 61000, 'train_step_post': 60001, 'restored': 1, 'restore_error': '', 'epoch': 2}
+INFO flwr 2026-12-21 21:51:52,702 | grpc.py:49 | Opened insecure gRPC connection (no certificates were passed)
+2026-12-21 21:51:52,702 - Opened insecure gRPC connection (no certificates were passed)
+DEBUG flwr 2026-12-21 21:51:52,703 | connection.py:42 | ChannelConnectivity.IDLE
+2026-12-21 21:51:52,703 - ChannelConnectivity.IDLE
+DEBUG flwr 2026-12-21 21:51:52,704 | connection.py:42 | ChannelConnectivity.CONNECTING
+2026-12-21 21:51:52,704 - ChannelConnectivity.CONNECTING
+DEBUG flwr 2026-12-21 21:51:52,708 | connection.py:42 | ChannelConnectivity.READY
+2026-12-21 21:51:52,708 - ChannelConnectivity.READY
+2026-12-21 21:58:46,025 - [robot_018] migration requested at fl_round=93 (bundle=12.24MB) - source waits to be killed
+2026-12-21 21:58:53,488 - [robot_018] task4 worker start tag=t4_random_app_warm_s1 epoch=3 pid=1936202 relaunch_info={'policy_action_mse': 0.0, 'policy_weight_l2': -1, 'policy_load_ms': 21.8, 'replay_entries_post': 90000, 'train_step_post': 89001, 'restored': 1, 'restore_error': '', 'epoch': 3}
+INFO flwr 2026-12-21 21:58:53,499 | grpc.py:49 | Opened insecure gRPC connection (no certificates were passed)
+2026-12-21 21:58:53,499 - Opened insecure gRPC connection (no certificates were passed)
+DEBUG flwr 2026-12-21 21:58:53,500 | connection.py:42 | ChannelConnectivity.IDLE
+2026-12-21 21:58:53,500 - ChannelConnectivity.IDLE
+DEBUG flwr 2026-12-21 21:58:53,500 | connection.py:42 | ChannelConnectivity.CONNECTING
+2026-12-21 21:58:53,500 - ChannelConnectivity.CONNECTING
+DEBUG flwr 2026-12-21 21:58:53,502 | connection.py:42 | ChannelConnectivity.READY
+2026-12-21 21:58:53,502 - ChannelConnectivity.READY
+2026-12-21 22:06:51,751 - [robot_018] migration requested at fl_round=123 (bundle=13.27MB) - source waits to be killed
+2026-12-21 22:06:59,771 - [robot_018] task4 worker start tag=t4_random_app_warm_s1 epoch=4 pid=673631 relaunch_info={'policy_action_mse': 0.0, 'policy_weight_l2': -1, 'policy_load_ms': 24.42, 'replay_entries_post': 100000, 'train_step_post': 118001, 'restored': 1, 'restore_error': '', 'epoch': 4}
+INFO flwr 2026-12-21 22:06:59,781 | grpc.py:49 | Opened insecure gRPC connection (no certificates were passed)
+2026-12-21 22:06:59,781 - Opened insecure gRPC connection (no certificates were passed)
+DEBUG flwr 2026-12-21 22:06:59,783 | connection.py:42 | ChannelConnectivity.IDLE
+2026-12-21 22:06:59,783 - ChannelConnectivity.IDLE
+DEBUG flwr 2026-12-21 22:06:59,784 | connection.py:42 | ChannelConnectivity.CONNECTING
+2026-12-21 22:06:59,784 - ChannelConnectivity.CONNECTING
+DEBUG flwr 2026-12-21 22:06:59,784 | connection.py:42 | ChannelConnectivity.READY
+2026-12-21 22:06:59,784 - ChannelConnectivity.READY
+2026-12-21 22:12:09,654 - [robot_018] migration requested at fl_round=143 (bundle=13.27MB) - source waits to be killed
+2026-12-21 22:12:18,503 - [robot_018] task4 worker start tag=t4_random_app_warm_s1 epoch=5 pid=3845342 relaunch_info={'policy_action_mse': 0.0, 'policy_weight_l2': -1, 'policy_load_ms': 20.92, 'replay_entries_post': 100000, 'train_step_post': 137001, 'restored': 1, 'restore_error': '', 'epoch': 5}
+INFO flwr 2026-12-21 22:12:18,512 | grpc.py:49 | Opened insecure gRPC connection (no certificates were passed)
+2026-12-21 22:12:18,512 - Opened insecure gRPC connection (no certificates were passed)
+DEBUG flwr 2026-12-21 22:12:18,514 | connection.py:42 | ChannelConnectivity.IDLE
+2026-12-21 22:12:18,514 - ChannelConnectivity.IDLE
+DEBUG flwr 2026-12-21 22:12:18,514 | connection.py:42 | ChannelConnectivity.CONNECTING
+2026-12-21 22:12:18,514 - ChannelConnectivity.CONNECTING
+DEBUG flwr 2026-12-21 22:12:18,514 | connection.py:42 | ChannelConnectivity.READY
+2026-12-21 22:12:18,514 - ChannelConnectivity.READY
+DEBUG flwr 2026-12-21 22:14:02,277 | connection.py:139 | gRPC channel closed
+2026-12-21 22:14:02,277 - gRPC channel closed
+INFO flwr 2026-12-21 22:14:02,277 | app.py:215 | Disconnect and shut down
+2026-12-21 22:14:02,277 - Disconnect and shut down
+2026-12-21 22:14:02,277 - [robot_018] all FL rounds complete

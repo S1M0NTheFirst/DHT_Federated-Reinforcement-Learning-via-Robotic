@@ -1,0 +1,10 @@
+>>> E5 on n021 label=p100 CUDA_VISIBLE_DEVICES=0
+Tesla P100-PCIE-16GB, 580.126.16
+Tesla P100-PCIE-16GB, 580.126.16
+Tesla P100-PCIE-16GB, 580.126.16
+Tesla P100-PCIE-16GB, 580.126.16
+saved /home/029822154/cluster/task4/results/e5/bundles/bundle_p100: Tesla P100-PCIE-16GB, 5.03 MB
+    p100 -> p100     ok=1 bit_exact=96/96 act_diff=0.00e+00 
+ rtx3090 -> p100     ok=1 bit_exact=96/96 act_diff=5.96e-08 
+ rtx4080 -> p100     ok=1 bit_exact=96/96 act_diff=5.96e-08 
+>>> E5 done on n021

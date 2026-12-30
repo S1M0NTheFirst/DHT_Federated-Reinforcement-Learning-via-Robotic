@@ -1,0 +1,13 @@
+{
+ "label": "p100",
+ "gpu": "Tesla P100-PCIE-16GB",
+ "torch": "2.5.1+cu121",
+ "cuda": "12.1",
+ "train_step": 200,
+ "replay_entries": 20000,
+ "bytes": {
+  "sac_state.pt": 3110654,
+  "replay_buffer.pkl": 2160484
+ },
+ "save_ms": 72.7
+}

@@ -1,0 +1,69 @@
+2026-12-22 02:38:36,209 - [robot_006] task4 worker start tag=t4_p1_p1_gate_on_s1 epoch=0 pid=3392999 relaunch_info=None
+INFO flwr 2026-12-22 02:38:36,217 | grpc.py:49 | Opened insecure gRPC connection (no certificates were passed)
+2026-12-22 02:38:36,217 - Opened insecure gRPC connection (no certificates were passed)
+DEBUG flwr 2026-12-22 02:38:36,218 | connection.py:42 | ChannelConnectivity.IDLE
+2026-12-22 02:38:36,218 - ChannelConnectivity.IDLE
+DEBUG flwr 2026-12-22 02:38:36,220 | connection.py:42 | ChannelConnectivity.CONNECTING
+2026-12-22 02:38:36,220 - ChannelConnectivity.CONNECTING
+DEBUG flwr 2026-12-22 02:38:36,220 | connection.py:42 | ChannelConnectivity.READY
+2026-12-22 02:38:36,220 - ChannelConnectivity.READY
+2026-12-22 02:45:24,030 - [robot_006] migration requested at fl_round=31; ZOMBIE: keeps training for 3 rounds
+2026-12-22 02:45:34,230 - [robot_006] task4 worker start tag=t4_p1_p1_gate_on_s1 epoch=1 pid=3436705 relaunch_info={'policy_action_mse': 0.0, 'policy_weight_l2': -1, 'policy_load_ms': 14.91, 'replay_entries_post': 30000, 'train_step_post': 29001, 'restored': 1, 'restore_error': '', 'epoch': 1}
+INFO flwr 2026-12-22 02:45:34,242 | grpc.py:49 | Opened insecure gRPC connection (no certificates were passed)
+2026-12-22 02:45:34,242 - Opened insecure gRPC connection (no certificates were passed)
+DEBUG flwr 2026-12-22 02:45:34,243 | connection.py:42 | ChannelConnectivity.IDLE
+2026-12-22 02:45:34,243 - ChannelConnectivity.IDLE
+DEBUG flwr 2026-12-22 02:45:34,244 | connection.py:42 | ChannelConnectivity.CONNECTING
+2026-12-22 02:45:34,244 - ChannelConnectivity.CONNECTING
+DEBUG flwr 2026-12-22 02:45:34,245 | connection.py:42 | ChannelConnectivity.READY
+2026-12-22 02:45:34,245 - ChannelConnectivity.READY
+2026-12-22 02:46:18,783 - [robot_006] zombie source exits (epoch 0)
+2026-12-22 02:52:10,066 - [robot_006] migration requested at fl_round=61; ZOMBIE: keeps training for 3 rounds
+2026-12-22 02:53:08,352 - [robot_006] zombie source exits (epoch 1)
+2026-12-22 02:53:48,975 - [robot_006] task4 worker start tag=t4_p1_p1_gate_on_s1 epoch=2 pid=3399083 relaunch_info={'policy_action_mse': 0.0, 'policy_weight_l2': -1, 'policy_load_ms': 16.35, 'replay_entries_post': 59000, 'train_step_post': 58001, 'restored': 1, 'restore_error': '', 'epoch': 2}
+INFO flwr 2026-12-22 02:53:48,987 | grpc.py:49 | Opened insecure gRPC connection (no certificates were passed)
+2026-12-22 02:53:48,987 - Opened insecure gRPC connection (no certificates were passed)
+DEBUG flwr 2026-12-22 02:53:48,987 | connection.py:42 | ChannelConnectivity.IDLE
+2026-12-22 02:53:48,987 - ChannelConnectivity.IDLE
+DEBUG flwr 2026-12-22 02:53:48,988 | connection.py:42 | ChannelConnectivity.CONNECTING
+2026-12-22 02:53:48,988 - ChannelConnectivity.CONNECTING
+DEBUG flwr 2026-12-22 02:53:48,989 | connection.py:42 | ChannelConnectivity.READY
+2026-12-22 02:53:48,989 - ChannelConnectivity.READY
+2026-12-22 02:58:52,216 - [robot_006] migration requested at fl_round=91; ZOMBIE: keeps training for 3 rounds
+2026-12-22 02:59:11,684 - [robot_006] task4 worker start tag=t4_p1_p1_gate_on_s1 epoch=3 pid=3312153 relaunch_info={'policy_action_mse': 0.0, 'policy_weight_l2': -1, 'policy_load_ms': 18.39, 'replay_entries_post': 82000, 'train_step_post': 81001, 'restored': 1, 'restore_error': '', 'epoch': 3}
+INFO flwr 2026-12-22 02:59:11,694 | grpc.py:49 | Opened insecure gRPC connection (no certificates were passed)
+2026-12-22 02:59:11,694 - Opened insecure gRPC connection (no certificates were passed)
+DEBUG flwr 2026-12-22 02:59:11,697 | connection.py:42 | ChannelConnectivity.IDLE
+2026-12-22 02:59:11,697 - ChannelConnectivity.IDLE
+DEBUG flwr 2026-12-22 02:59:11,697 | connection.py:42 | ChannelConnectivity.CONNECTING
+2026-12-22 02:59:11,697 - ChannelConnectivity.CONNECTING
+DEBUG flwr 2026-12-22 02:59:11,698 | connection.py:42 | ChannelConnectivity.READY
+2026-12-22 02:59:11,698 - ChannelConnectivity.READY
+2026-12-22 02:59:51,280 - [robot_006] zombie source exits (epoch 2)
+2026-12-22 03:06:22,036 - [robot_006] migration requested at fl_round=121; ZOMBIE: keeps training for 3 rounds
+2026-12-22 03:06:50,581 - [robot_006] task4 worker start tag=t4_p1_p1_gate_on_s1 epoch=4 pid=371873 relaunch_info={'policy_action_mse': 0.0, 'policy_weight_l2': -1, 'policy_load_ms': 21.74, 'replay_entries_post': 100000, 'train_step_post': 109001, 'restored': 1, 'restore_error': '', 'epoch': 4}
+INFO flwr 2026-12-22 03:06:50,592 | grpc.py:49 | Opened insecure gRPC connection (no certificates were passed)
+2026-12-22 03:06:50,592 - Opened insecure gRPC connection (no certificates were passed)
+DEBUG flwr 2026-12-22 03:06:50,593 | connection.py:42 | ChannelConnectivity.IDLE
+2026-12-22 03:06:50,593 - ChannelConnectivity.IDLE
+DEBUG flwr 2026-12-22 03:06:50,594 | connection.py:42 | ChannelConnectivity.CONNECTING
+2026-12-22 03:06:50,594 - ChannelConnectivity.CONNECTING
+DEBUG flwr 2026-12-22 03:06:50,595 | connection.py:42 | ChannelConnectivity.READY
+2026-12-22 03:06:50,595 - ChannelConnectivity.READY
+2026-12-22 03:07:22,781 - [robot_006] zombie source exits (epoch 3)
+2026-12-22 03:11:04,570 - [robot_006] migration requested at fl_round=141; ZOMBIE: keeps training for 3 rounds
+2026-12-22 03:11:12,812 - [robot_006] task4 worker start tag=t4_p1_p1_gate_on_s1 epoch=5 pid=3406744 relaunch_info={'policy_action_mse': 0.0, 'policy_weight_l2': -1, 'policy_load_ms': 22.19, 'replay_entries_post': 100000, 'train_step_post': 127001, 'restored': 1, 'restore_error': '', 'epoch': 5}
+INFO flwr 2026-12-22 03:11:12,822 | grpc.py:49 | Opened insecure gRPC connection (no certificates were passed)
+2026-12-22 03:11:12,822 - Opened insecure gRPC connection (no certificates were passed)
+DEBUG flwr 2026-12-22 03:11:12,824 | connection.py:42 | ChannelConnectivity.IDLE
+2026-12-22 03:11:12,824 - ChannelConnectivity.IDLE
+DEBUG flwr 2026-12-22 03:11:12,824 | connection.py:42 | ChannelConnectivity.CONNECTING
+2026-12-22 03:11:12,824 - ChannelConnectivity.CONNECTING
+DEBUG flwr 2026-12-22 03:11:12,826 | connection.py:42 | ChannelConnectivity.READY
+2026-12-22 03:11:12,826 - ChannelConnectivity.READY
+2026-12-22 03:12:06,551 - [robot_006] zombie source exits (epoch 4)
+DEBUG flwr 2026-12-22 03:13:41,192 | connection.py:139 | gRPC channel closed
+2026-12-22 03:13:41,192 - gRPC channel closed
+INFO flwr 2026-12-22 03:13:41,192 | app.py:215 | Disconnect and shut down
+2026-12-22 03:13:41,192 - Disconnect and shut down
+2026-12-22 03:13:41,193 - [robot_006] all FL rounds complete

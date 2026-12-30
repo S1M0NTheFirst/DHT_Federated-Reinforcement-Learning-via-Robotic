@@ -1,0 +1,17 @@
+{
+ "components_bytes": {
+  "federated: policy (pi + log_std)": 281092,
+  "value network": 278792,
+  "policy optimizer (Adam)": 563159,
+  "value optimizer (Adam)": 558240,
+  "obs normalizer + counters + RNG": 6748,
+  "rollout buffer (mid-rollout only)": 80377
+ },
+ "bundle_at_round_boundary_bytes": 1406939,
+ "bundle_mid_rollout_bytes": 1487316,
+ "tensors": 46,
+ "tensors_bit_exact": 46,
+ "resume_bit_identical_next_update": true,
+ "save_ms": 6.4,
+ "env": "Hopper-v4"
+}

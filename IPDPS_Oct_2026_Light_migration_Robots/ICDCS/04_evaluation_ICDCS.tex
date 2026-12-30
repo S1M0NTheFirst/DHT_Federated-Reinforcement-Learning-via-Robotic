@@ -1,0 +1,504 @@
+% Figures: ../new_testbed/fig1, fig3a ... fig6, named by their number in the paper, made by
+% cluster/task4/evaluation/make_paper_figures.py. DHT-FRL = the design with TWO early copies
+% (results/*/dht_warm2); only the source-alive study used one. The IPDPS text is in ../IPDPS/.
+% Blue = new text for review. Red = still to be changed.
+\section{Evaluation}
+\label{sec:eval}
+\begingroup\color{blue}
+
+We evaluate DHT-FRL on a federated fleet of 20 RL robots and ask five
+questions:
+
+\begin{itemize}
+  \item \textbf{Q1}: What does a migration cost when the source
+        survives (\S\ref{sec:eval-latency})?
+  \item \textbf{Q2}: How often does the state survive a source crash, and
+        how much copying does that take (\S\ref{sec:eval-crash})?
+  \item \textbf{Q3}: What does a lost state cost the fleet
+        (\S\ref{sec:eval-fidelity})?
+  \item \textbf{Q4}: What does the overlay add over a replicated store
+        (\S\ref{sec:eval-rendezvous})?
+  \item \textbf{Q5}: What does the overlay cost at scale
+        (\S\ref{sec:eval-overlay})?
+\end{itemize}
+
+%=====================================================================
+\subsection{Methodology}
+\label{sec:eval-method}
+
+\textbf{Workload.} Each robot trains SAC~\cite{haarnoja2018sac} online on
+the MuJoCo~\cite{todorov2012mujoco} \texttt{Hopper-v4} task from
+Gymnasium~\cite{towers2024gymnasium}. The actor and the twin critics are
+two-layer MLPs with 256 units, trained with Adam (learning rate
+$3\times10^{-4}$, $\gamma=0.99$, $\tau=0.005$) and automatic entropy
+tuning. In each FL round, a robot takes 1{,}000 environment steps into a
+replay buffer of capacity $10^5$, Flower~\cite{beutel2020flower} averages
+the 20 actors with FedAvg, and each robot evaluates the new global policy
+on three episodes. Critics, optimizers, and replay stay local. A run lasts
+150 rounds.
+
+\textbf{Testbed and schedule.} A run uses five nodes of a university
+cluster with eight cores each: one coordinator (Flower server, controller,
+and its Redis~\cite{redis}) and four workers with five robots each. The
+robots train in PyTorch~\cite{paszke2019pytorch} on CPUs, inside Apptainer
+containers. Each worker hosts six overlay peers, 24 in total. Every robot
+migrates five times, in waves that start at rounds 30, 60, 90, 120, and
+140. A wave moves four robots per round over five rounds, so a run has
+100 migrations. The destination is drawn at random among the other three
+workers when the migration starts. Replicas are placed only on workers.
+Every configuration runs with three seeds unless noted below. For a given
+seed, all methods see the same crash times and the same destinations.
+
+\textbf{Methods.} All methods except cold restart move the same bundle
+(\S\ref{sec:bundle}), which grows from 6.0 to 13.3\,MB as the replay
+buffer fills. They differ in when they copy it and in how the destination
+finds it.
+\begin{itemize}
+  \item \textbf{\textit{DHT-FRL}} makes early copies on $r=2$ workers after
+        each of the last two training rounds before a planned migration.
+        At the migration it sends only the files that changed and
+        publishes the record on three peers on different machines
+        (\S\ref{sec:walkthrough}).
+  \item \textbf{\textit{Store-RV}} follows the same
+        save--replicate--publish--fetch protocol with $r=2$, but keeps the
+        records in a three-member etcd~\cite{etcd} cluster on the workers.
+        It makes no early copies.
+  \item \textbf{\textit{Periodic}} copies every robot's bundle to two
+        workers after every round, with incremental \texttt{rsync}. A
+        migration pulls from the source and falls back to the newest
+        periodic copy.
+  \item \textbf{\textit{DHT+Periodic}} publishes through the overlay
+        with Kademlia's standard placement and without early copies, and
+        falls back to a periodic copy.
+  \item \textbf{\textit{App-CR direct}} and \textbf{\textit{App-CR cold}}
+        copy the bundle from the source to the destination, with
+        \texttt{scp} and \texttt{rsync}.
+  \item \textbf{\textit{App-CR warm}} is
+        pre-copy~\cite{clark2005livemigration}: it copies the bundle to a
+        predicted destination one round ahead, before that round's
+        training, and sends the difference at the migration. The
+        prediction was right in 102 of the 300 migrations of the
+        crash-during study.
+  \item \textbf{\textit{Cold restart}} carries no state. The robot
+        receives the current global actor and starts with new critics, new
+        optimizers, and an empty replay buffer.
+\end{itemize}
+
+\textbf{Studies.} In the \emph{source-alive} study, robots relocate and
+the source stops once the migration completes. In the crash studies, the
+source is \texttt{SIGKILL}ed and its files are deleted. In the
+\emph{crash-before} study, this happens at a uniformly drawn time in the
+18\,s after the start of the last training round before a planned migration
+(a round takes 16\,s at the median). In the \emph{crash-during} study, it
+happens 0--5\,s after the source has saved its bundle for the migration. The
+\emph{rendezvous-failure} study repeats crash-during, and after the first
+wave we also kill the overlay peers and etcd members on two of the four
+workers; the robots and bundle copies there remain. A copy counts only if it
+was complete when the source died. In the crash-before study, DHT+Periodic,
+App-CR cold, cold restart, and two variants with a single early copy
+(\S\ref{sec:eval-crash}) ran with one seed. The source-alive study ran
+DHT-FRL with only the later of its two early copies. The four studies
+comprise 86 runs and 8{,}600 migrations. A separate \emph{host-failure} test
+removes whole hosts (\S\ref{sec:eval-rendezvous}).
+
+\textbf{Metrics.} A migration keeps the \emph{exact state} if the robot
+resumes with the training step and the replay buffer that the source held
+after its last completed round. A round that the crash interrupts is lost
+under every method and is not counted. The actor may be one round old when it comes from an
+early or periodic copy; the next FedAvg round replaces it in any case.
+\emph{Handoff} time runs from the source's save until the destination has
+loaded the state, without the relaunch of the container and the Python
+process, which is the same step for every method. \emph{Extra copies} are
+the bytes a run copies beyond the pull by the destination. Error bars are
+95\% confidence intervals over the three seeds (Student's $t$).
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure*}[t]
+    \color{blue}
+    \centering
+    \subfloat[Crash before migration.\label{fig:kept-before}]{%
+        \includegraphics{new_testbed/fig3a.pdf}}%
+    \hfill
+    \subfloat[Crash during migration.\label{fig:kept-during}]{%
+        \includegraphics{new_testbed/fig3b.pdf}}%
+    \hfill
+    \subfloat[During, rendezvous failed.\label{fig:kept-rvfail}]{%
+        \includegraphics{new_testbed/fig3c.pdf}}%
+    \hfill
+    \subfloat[Data copied per run.\label{fig:copies}]{%
+        \includegraphics{new_testbed/fig3d.pdf}}
+    \caption{Crash tolerance of a planned migration and what it costs.
+    (a)--(c) Migrations that resume with the exact learner state (solid,
+    number above each bar) or with an older copy (hatched). The source crashes
+    (a) within 18\,s of the start of the last round before the migration, (b)
+    within 5\,s of its save, or (c) within 5\,s of its save after two of the
+    four workers have lost their overlay peers and etcd members. Store-RV,
+    App-CR direct, and App-CR cold copy nothing before the migration. (d)
+    Data copied per 150-round run beyond the pull by the destination, with
+    the crash before (hatched) or during (solid) the migration. Three
+    seeds; in the crash-before study, one for DHT+Periodic, App-CR cold, and
+    cold restart. CR: App-CR; DHT+Per.: DHT+Periodic.}
+    \label{fig:migration}
+\end{figure*}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%=====================================================================
+\subsection{Migration with a Live Source (Q1)}
+\label{sec:eval-latency}
+
+\textbf{Handoff time.} With a live source, DHT-FRL hands a robot over in
+1.03\,s at the median, about the same as App-CR direct (1.10\,s), Periodic
+(1.12\,s), App-CR cold (1.14\,s), and App-CR warm (1.20\,s). Publishing
+therefore adds no visible delay, for two reasons. The early copies already
+hold the replay buffer, so the final synchronization sends a median of
+0.6\,MB instead of the whole bundle, and one publish and one lookup take 2.6
+and 2.1\,ms. Store-RV, which copies the full bundle to both replicas while
+the robot is frozen, needs 1.68\,s. These runs made one early copy. With
+both, the median in the crash-during study is 1.06\,s.
+
+Part of this speed comes from the size of the testbed. In 198 of the 300
+migrations, the destination already held one of the two replicas, and those
+handoffs took 0.98\,s. The other 102 pulled the bundle over the network and
+took 1.37\,s, the better estimate for a larger fleet.
+
+\textbf{Downtime.} Relaunching the container and the Python process adds a
+median of 7.0--7.5\,s to every method, so total downtime is 8.2--8.9\,s at
+the median. Slow container starts push its 95th percentile to 37--64\,s for
+all methods, against 1.4--2.5\,s for the handoff itself. All 1{,}800
+migrations of this study kept the exact state.
+
+\textbf{Portability.} The bundle holds only framework tensors, so it can
+move between GPU models that CRIU cannot bridge
+(\S\ref{sec:intro}). We saved a SAC bundle on a Tesla P100, an
+RTX~3090, and an RTX~4080 and restored each one on all three GPUs. In all
+nine cases, the tensors, the replay buffer, and the step counter were
+bit-identical and training continued. For PPO on the same task, the bundle is
+only 1.4--1.5\,MB, and the restored learner's next update is bit-identical to
+the original's.
+
+For reference, a DMTCP~\cite{ansel2009dmtcp} image of a process that holds
+the SAC learner is 1.92\,GB and caused 145\,s of median downtime in an
+earlier test on three CPU nodes. Most of it is the Python, PyTorch, and
+MuJoCo runtime, which a container image already provides at the destination.
+We therefore compare only application-level methods below.
+
+%=====================================================================
+\subsection{Crashes before and during the Handoff (Q2)}
+\label{sec:eval-crash}
+
+\textbf{Crash before the migration.} When the source dies in the last round
+before its planned migration, DHT-FRL keeps the exact state in 95.0\% of 300
+migrations and Periodic in 94.3\% (Fig.~\ref{fig:kept-before}). The
+rest resume from a copy that is one round old, so neither method ever starts
+a robot cold. DHT+Periodic behaves in the same way and keeps 90\%. App-CR
+warm keeps 21.7\%, because its pre-copy helps only at the predicted
+destination and is one round old once the last round completes. The methods
+that copy nothing until the migration starts lose almost every state:
+App-CR cold keeps 3\%, App-CR direct 2.7\%, and Store-RV 2.0\%. A crash costs
+App-CR direct and Store-RV 26 rounds of training on average, against 0.05
+for DHT-FRL.
+
+The two early copies cover different parts of the round. In 209 of the 300
+migrations, the source died while still training, and the copy from the
+round before was exact. In 88, it had finished training: the second copy was
+complete in 73 of them, and the other 15 fell back to the first and lost one
+round. The other three crashes came after the migration had started and lost
+nothing.
+
+\textbf{Crash during the migration.} When the source crashes within 5\,s of
+its save, DHT-FRL, Periodic, and DHT+Periodic keep the exact state in all
+300 migrations (Fig.~\ref{fig:kept-during}). Store-RV keeps 84.7\%,
+App-CR cold and warm 79.3\%, and App-CR direct 78.3\%. In 246 of the 300
+migrations, DHT-FRL no longer needed the source when it crashed. In 23 of
+the other 54, the source died before it could publish the final bundle, and
+the destination recovered from an early copy. Direct and cold transfer lose
+every robot whose source dies before the copy completes, and Store-RV loses
+the 46 whose source died before publication.
+
+\textbf{Early copies and the overlay solve different problems.} In the
+crash-before study, the gain comes from copying early. In one seed with a
+single early copy, made after the last round, DHT-FRL keeps 24 of 100 states, and Store-RV with the same early copy
+also keeps 24, so an etcd-based rendezvous can make early copies equally well
+while it is up. The overlay makes the difference when the rendezvous itself
+fails (\S\ref{sec:eval-rendezvous}). Table~\ref{tab:ablation} separates the
+contributions.
+
+\textbf{Copying cost.} Periodic keeps as many states as DHT-FRL but copies 8
+to 11 times as much data (Fig.~\ref{fig:copies}). It sends every robot's
+critics, optimizer moments, and actor to two workers in every round, whereas
+DHT-FRL copies a robot only when it is about to move. In the crash-before
+study, this takes 17.9\,GB per run against 1.7\,GB, a factor of 11. In the
+crash-during study, every source lives long enough to make both early
+copies, and the factor is 8 (17.8 against 2.2\,GB). DHT+Periodic copies as
+much as Periodic or more. The methods that copy less than DHT-FRL lose more
+states: in the crash-during study, Store-RV copies 1.6\,GB and App-CR warm
+0.9\,GB.
+
+The factor follows from a simple rule. Periodic copies about 6.1\,MB per robot
+in every round, and DHT-FRL 17--22\,MB per migration. DHT-FRL thus copies less
+whenever a robot migrates less often than about once every four rounds. In our
+schedule, a robot migrates once every 30 rounds.
+
+DHT-FRL needs two rounds of notice, about 32\,s in our runs. Drains and load
+balancing provide it, because the controller schedules them. Operators also
+drain a Kubernetes node before maintenance~\cite{k8sdrain}, and Amazon
+announces the end of a spot instance two minutes ahead~\cite{awsspot}. Periodic
+copies need no notice. A robot whose host dies without any
+planned migration has no early copy, a case these studies do not test. A
+fleet that must survive such crashes should add periodic copies, which
+DHT+Periodic does at 18--20\,GB per run.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure*}[t]
+    \color{blue}
+    \centering
+    \subfloat[Crash before: return of the global policy.\label{fig:before-return}]{%
+        \includegraphics[height=3.05cm]{new_testbed/fig4a.pdf}}%
+    \hfill
+    \subfloat[Rendezvous failure: training steps held.\label{fig:rvfail-steps}]{%
+        \includegraphics[height=3.05cm]{new_testbed/fig4b.pdf}}%
+    \hfill
+    \subfloat[Bundles recovered after host failures.\label{fig:host-failures}]{%
+        \includegraphics[height=3.05cm]{new_testbed/fig4c.pdf}}
+    \caption{Cost of lost states, and failures of the rendezvous itself. (a)
+    Mean over the seeds, smoothed over five rounds. Bands span the three
+    seeds; curves without a band have one. Dotted lines mark the start of each
+    wave. (b) Mean training steps per robot. At the black line, two of the four
+    workers lose their overlay peers and etcd members. (c) Every set of up to
+    three failed hosts, 20 bundles per set. CR: App-CR.}
+    \label{fig:failures}
+\end{figure*}
+
+\begin{figure*}[t]
+    \color{blue}
+    \centering
+    \includegraphics[width=\textwidth]{new_testbed/fig5.pdf}
+    \caption{Training steps that each of the 20 robots holds in every round of
+    the crash-before study (seed 0). A robot that loses its state drops back
+    to dark. White: no log entry in that round. CR: App-CR.}
+    \label{fig:every-robot}
+\end{figure*}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%=====================================================================
+\subsection{What a Lost State Costs the Fleet (Q3)}
+\label{sec:eval-fidelity}
+
+Figure~\ref{fig:every-robot} shows what the crash-before study does to each
+robot. Under DHT-FRL, Periodic, and DHT+Periodic, no robot ever loses more
+than one round, and all 20 accumulate training until the end. App-CR direct
+loses 97\% of the states, Store-RV 94\%, and App-CR warm 66\%. Under Store-RV,
+App-CR direct, App-CR cold, and cold restart, nearly every robot starts again
+at each migration and ends with 8{,}000--10{,}500 steps on average instead of
+145{,}000.
+
+\textbf{Losing the states holds the fleet back.} With Store-RV, cold
+restart, and all three App-CR variants, the return falls back after the
+waves, and its smoothed mean never reaches 1{,}000
+(Fig.~\ref{fig:before-return}). Over the last ten rounds, DHT-FRL reaches a
+mean return of 2{,}260, against 268 for Store-RV and 246 for App-CR direct, a
+factor of 8.4 and 9.2. App-CR warm, which loses fewer states, ends at 393.
+All robots act on the same global policy, so the damage is shared: a robot
+that restarts with an empty buffer and fresh critics sends poor updates into
+FedAvg, and the whole fleet slows down.
+
+\textbf{The global policy alone is not enough.} Cold restart gives every
+robot the current global actor after each migration and still ends at 265 in
+the crash-during study, where DHT-FRL reaches 2{,}854
+(Table~\ref{tab:return}). What it lacks is exactly the state that
+aggregation never replicates, which is the state the bundle carries.
+
+\textbf{Limits of return as a metric.} Return does not separate methods that
+keep similar amounts of state. In the crash-before study, Periodic learns
+faster than DHT-FRL in the middle of the run and ends slightly higher
+(2{,}369 against 2{,}260), and DHT+Periodic, with one seed, ends higher still
+(3{,}159). The seeds of DHT-FRL and Periodic overlap widely, however, and the
+order changes between studies (Table~\ref{tab:return}). One DHT-FRL seed of
+the rendezvous-failure study ends at 1{,}458 although it kept all 100 states.
+We therefore compare methods by the state they keep and draw no conclusion
+from smaller differences in return.
+
+\begin{table}[t]
+  \color{blue}
+  \centering
+  % Source: task_logs.csv of every run, mean eval_return over rounds 141-150.
+  \caption{Final return under source failures: mean over three seeds, with
+  the lowest and highest seed in brackets (rounds
+  141--150). Entries without brackets are one seed.}
+  \label{tab:return}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Method & \multicolumn{1}{c}{Crash before} & \multicolumn{1}{c}{Crash during} & \multicolumn{1}{c}{Rendezvous failure} \\
+    \midrule
+    DHT-FRL       & 2260 [1120, 3007] & 2854 [2520, 3211] & 2332 [1458, 2988] \\
+    Store-RV      & 268 [236, 310]    & 1613 [1393, 1744] & 247 [242, 254] \\
+    Periodic      & 2369 [1691, 3247] & 2758 [2327, 3260] & 2964 [2508, 3255] \\
+    DHT+Periodic  & 3159              & 2863 [2142, 3269] & 2317 [1132, 3150] \\
+    App-CR direct & 246 [225, 263]    & 1959 [1322, 3151] & 2232 [1084, 3054] \\
+    App-CR cold   & 280               & 2294 [1277, 3077] & 2356 [1874, 3035] \\
+    App-CR warm   & 393 [349, 419]    & 2289 [1724, 3027] & 2401 [1739, 2810] \\
+    Cold restart  & 258               & 265 [247, 287]    & 245 [236, 257] \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%=====================================================================
+\subsection{Overlay versus Replicated Store (Q4)}
+\label{sec:eval-rendezvous}
+
+DHT-FRL and Store-RV both keep three copies of each record and two replicas
+of each bundle. They differ in what a lookup needs (\S\ref{sec:rendezvous}): one
+reachable peer that holds the record, or a majority of the etcd members.
+
+\textbf{Rendezvous failure.} After the overlay peers and etcd members on two
+of the four workers are killed, DHT-FRL still keeps the exact state in all
+240 migrations, while Store-RV keeps it in one of them (0.4\%)
+(Fig.~\ref{fig:kept-rvfail}). The 240 are the 80 migrations per seed that follow the
+failure, so the surviving peers write and read every record these migrations
+need. The overlay places the copies on the two workers that are left and waits
+for no majority. In 222 migrations, the destination finds the migration
+record. In the other 18, the source crashes before publishing, and the
+destination uses the early-copy record. The failure removes only the
+rendezvous and leaves the bundle replicas intact, so this study isolates the
+rendezvous; the host-failure test below removes both. Two of the three etcd
+members are gone, so the remaining one cannot form a majority, and every put and get times out
+after about 2\,s. The bundle replicas still exist, but no destination can
+find them. Early copies would not help, because their records would live in
+the same store.
+
+Figure~\ref{fig:rvfail-steps} shows the effect on training. From the first
+wave after the failure, Store-RV falls to the level of cold restart. The
+curve of DHT-FRL has no dips because no robot loses a completed round, and
+both periodic methods follow the same line. Store-RV also becomes slower: the
+timeouts raise its median handoff to 4.55\,s, after which nearly every robot
+starts cold, while DHT-FRL needs 1.23\,s. It thus does worse than App-CR
+direct (80\%), which needs no rendezvous at all. Periodic is unaffected
+because our prototype keeps the locations of periodic copies in the
+controller.
+
+An etcd cluster tolerates two failures only with five members, which on this
+testbed would take every worker and the coordinator. It would pay for ordered
+updates that migration records do not need.
+
+\textbf{Host failure.} A record is useful only if a replica of the bundle
+also survives. We therefore remove whole hosts, with their peers, etcd
+members, and bundle copies, and try to recover 20 bundles of 8\,MB for every
+set of up to three failed hosts out of five. We add a central server that
+keeps the records and the bundles on the coordinator. With one failed host,
+DHT-FRL and Store-RV recover every bundle and the central server 80\%, since
+it loses everything when the coordinator fails
+(Fig.~\ref{fig:host-failures}). With two failed hosts, DHT-FRL recovers
+183 of 200 bundles (91.5\%), Store-RV 67\%, and the central server 60\%. With three, the numbers
+are 60\%, 26\%, and 40\%: Store-RV falls below the central server because it
+needs two live members where the central server needs one live host.
+
+DHT-FRL's own losses come mostly from the bundles. Of the 17 it loses with two
+failed hosts, 15 had both replicas on those hosts, so with $r=2$ no rendezvous
+could have recovered more than 185 (92.5\%). For the other two, the lookup
+missed a record that still had a copy. Our benchmark peer asks only other
+peers, so that every lookup crosses the network, and it misses a record whose
+only surviving copy is its own. In an emulation of the same ring on one
+machine, this case explains all 10 misses in 480 lookups; a peer that first
+checks its own storage would avoid them. Tolerating two host failures
+therefore takes a larger $r$ rather than more copies of the record. Failures
+also slow the lookup: a peer waits 1\,s for one that is down, which raises the
+median from 4\,ms to 1.0\,s.
+
+\textbf{Records on the coordinator.} Would it be enough to leave the bundles
+on the workers and keep only their records on the coordinator? We calculate
+this case from the same trials: a bundle is recovered if the coordinator and
+one of its replicas survive. While the coordinator is up, the two designs are
+equal up to the missed lookups (105 of 120 bundles against 103 for DHT-FRL
+with two failed workers). When it is among the failed hosts, its records are
+gone and no bundle can be found. Over all failure sets, it would recover
+80\% of the bundles with one failed host, 52.5\% with two, and 18\% with
+three, against 100\%, 91.5\%, and 60\% for DHT-FRL.
+
+\textbf{Placement of the records.} We ran the same test with Kademlia's
+standard placement and search, both on the three closest peers. The bundles
+and the failed hosts were the same, and Store-RV and the central server gave
+identical results. With two failed hosts, the standard overlay finds the
+record of only 158 of 200 bundles, against 197, and recovers 73.5\% of the
+bundles, against 91.5\%. With three, it recovers 46.5\% against 60\%. Spreading
+the copies over machines and searching 12 peers is therefore what lets the
+overlay outlive the hosts that carry it.
+
+\textbf{Double writes.} We also test the epoch fence that enforces P1
+(\S\ref{sec:failure}) by letting each source keep training for three rounds
+after its handoff. Without the fence, 29--34 of the 150 rounds contain
+robots that are counted twice, and the extra copies carry 21--24\% of the
+aggregation weight in those rounds. With the fence, the server drops every
+stale update and no robot is counted twice in any round. The fence does not
+improve return in this workload (1{,}642--3{,}176 with it, 2{,}654--3{,}156
+without it).
+
+\begin{table}[t]
+  \color{blue}
+  \centering
+  % Sources: precrash store_rv (3 seeds), dht_warm (seed 0), dht_warm2 (3 seeds); store_fail jobs 169649
+  % (standard placement, k=3 search) and 169703 (diverse, 12-peer search); rvfail store_rv, dht_warm2; p1.
+  \caption{What each design choice contributes. The value without early copies
+  is Store-RV, which follows the same protocol; the one with a single copy is
+  one seed. $^{*}$Calculated from the same trials.}
+  \label{tab:ablation}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{@{}llrr@{}}
+    \toprule
+    Design choice & Measured & Without & With \\
+    \midrule
+    Two early copies & State kept, & none: 2.0\% & 95.0\% \\
+                     & crash before & one: 24\% & \\
+    Records on different & Bundles recovered, & 73.5\% & 91.5\% \\
+    machines, wide search & two hosts failed & & \\
+        Records on workers, & Bundles recovered, & 52.5\%$^{*}$ & 91.5\% \\
+    not the coordinator & two hosts failed & & \\
+    No quorum & State kept, & etcd: 0.4\% & 100\% \\
+              & rendezvous failed & & \\
+    Epoch fence & Rounds with a robot & 29--34 & 0 \\
+                & counted twice (of 150) & & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+%=====================================================================
+\subsection{Overlay Cost at Scale (Q5)}
+\label{sec:eval-overlay}
+
+% new_testbed/fig6.pdf = new_fig/fig5b.pdf = exp3 job 148940 (k=3), 25-800 peers on three nodes: OLD testbed and
+% the standard placement, not the host-diverse one. Rerun with T4_DHT_DIVERSE=1 pending.
+\begin{figure}[t]
+    \color{blue}
+    \centering
+    \includegraphics[height=3.6cm]{new_testbed/fig6.pdf}
+    \caption{Overlay cost as the fleet grows from 25 to 800 clients, one peer
+    each ($k=3$). Blue: median latency of a successful operation. Black: CPU
+    time an operation costs, summed over all peers.}
+    \label{fig:overlay-scale}
+\end{figure}
+
+The fleet above has 24 peers. To see how the overlay scales, we run rings of
+25 to 800 peers on three nodes, with 500 publishes and 500 lookups per ring.
+These rings use Kademlia's standard placement on the $k=3$ closest peers. The
+rings of the migration studies search the 12 closest peers and place the
+three copies on different machines, which costs more messages per operation
+and which we have not measured beyond 24 peers.
+
+Median lookup latency grows from 0.9\,ms at 25 clients to 3.7\,ms at 800, and
+publish latency from 1.6 to 4.4\,ms (Fig.~\ref{fig:overlay-scale}). The one
+publish and one lookup of a handoff would thus take about 8\,ms at 800
+clients, against about a second for the handoff. The CPU time of a lookup,
+summed over all peers, grows from 1.2 to 7.3\,ms, and that of a publish from
+2.3 to 8.3\,ms. A peer that shares two cores with a SAC learner in an
+800-peer ring uses 0.07\% of a core and 25\,MB of memory.
+
+Narrow routing has a price at scale. With $k=3$ and no failures, lookups
+succeed for 100\% of the records up to 50 clients and for 94.6\% at 800,
+because some searches converge on peers that do not hold the record. With
+$k=8$, 99.9\% succeed at 800, so a large fleet should use a wide search. With
+the 12-peer search of our 24-peer rings, every published record was found in
+the three studies in which the overlay stays intact.
+
+\endgroup
