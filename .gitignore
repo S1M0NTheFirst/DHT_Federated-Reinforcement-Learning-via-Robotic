@@ -41,18 +41,11 @@ swiftbot_rl/motivation/fig_motivation.py
 swiftbot_rl/motivation/*.pdf
 swiftbot_rl/**/results/
 
-# ---- branch paper_work: everything the ICDCS paper uses is tracked ----
+# Paper folder (text and figures) - stays on this computer only
+IPDPS_Oct_2026_Light_migration_Robots/
+
+# ---- branch paper_work: the data and results the ICDCS paper uses are tracked ----
 # Below: only the parts of those folders that the paper does NOT use.
-IPDPS_Oct_2026_Light_migration_Robots/*
-!IPDPS_Oct_2026_Light_migration_Robots/ICDCS/
-!IPDPS_Oct_2026_Light_migration_Robots/new_testbed/
-IPDPS_Oct_2026_Light_migration_Robots/new_testbed/unused/
-!IPDPS_Oct_2026_Light_migration_Robots/figs/
-IPDPS_Oct_2026_Light_migration_Robots/figs/*
-!IPDPS_Oct_2026_Light_migration_Robots/figs/fig1.pdf
-!IPDPS_Oct_2026_Light_migration_Robots/new_fig/
-IPDPS_Oct_2026_Light_migration_Robots/new_fig/*
-!IPDPS_Oct_2026_Light_migration_Robots/new_fig/fig5b.pdf
 
 # task4: the fail-point study was dropped; figures/ holds drafts
 cluster/task4/results/failpoint/
